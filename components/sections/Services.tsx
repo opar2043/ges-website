@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Award, Car, Info, Package, Settings, ShieldCheck, Wrench } from "lucide-react";
+import { Arrow, Reveal } from "@/components/motion/kit";
 import { serviceOptions, type ServiceOption } from "@/data/services";
-import { Arrow, Eyebrow, IconTile, Tick, TrustRow } from "@/components/ui/bits";
+import { Eyebrow, IconTile, Tick, TrustRow } from "@/components/ui/bits";
 import { Accent, Heading } from "@/components/ui/Heading";
 import { QuoteLink } from "@/components/ui/QuoteLink";
 
@@ -12,7 +13,7 @@ function ServiceCard({ s }: { s: ServiceOption }) {
   const Icon = icons[s.id];
   const rule = pearl ? "border-charcoal/25" : "border-pearl/25";
   return (
-    <article data-reveal className={`glass overflow-hidden [--radius:28px] ${pearl ? "glass-pearl on-pearl lit-br" : `glass-dark ${s.featured ? "lit-br" : "lit-bl"}`}`}>
+    <Reveal as="article" className={`glass overflow-hidden [--radius:28px] ${pearl ? "glass-pearl on-pearl lit-br" : `glass-dark ${s.featured ? "lit-br" : "lit-bl"}`}`}>
       {s.featured && <p className="absolute top-0 right-0 z-[2] bg-[linear-gradient(180deg,#ffdc40,#ffd000_50%,#f0b800)] py-2 pr-4 pl-9 text-center font-display text-xs leading-tight font-extrabold text-charcoal uppercase shadow-[inset_0_1px_1px_#fff9] [clip-path:polygon(0_0,100%_0,100%_100%,24%_100%)] sm:pl-12 sm:text-[15px] lg:pr-6">Featured<br />Option</p>}
       <div className="grid gap-x-7 p-5 sm:p-7 lg:grid-cols-[290px_minmax(0,1fr)]">
         <div className={`grid place-items-center max-lg:pt-7 lg:border-r lg:pr-6 ${rule}`}>
@@ -37,7 +38,7 @@ function ServiceCard({ s }: { s: ServiceOption }) {
           <p className="flex items-center gap-4 text-[15px]"><Info aria-hidden="true" size={32} strokeWidth={1.7} className={`shrink-0 max-sm:hidden ${pearl ? "text-yellow-deep" : "text-yellow"}`} />{s.warranty}</p>
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
@@ -56,13 +57,13 @@ export function Services() {
             { icon: Award, lines: ["Clear Scope", "And Warranty"] },
           ]} />
           <div className="mt-9 grid gap-5">{serviceOptions.map((s) => <ServiceCard key={s.id} s={s} />)}</div>
-          <div data-reveal className="glass glass-dark mt-8 flex flex-wrap items-center justify-between gap-5 p-6 lg:px-8">
+          <Reveal className="glass glass-dark mt-8 flex flex-wrap items-center justify-between gap-5 p-6 lg:px-8">
             <div className="flex gap-4">
               <span aria-hidden="true" className="mt-1 h-8 w-3 shrink-0 -skew-x-[18deg] bg-yellow" />
               <div><h3 className="text-2xl font-extrabold text-white italic">Not Sure Which Option Is Right For You?</h3><p className="mt-1">Get expert advice and a tailored quote from a verified German engine supplier.</p></div>
             </div>
             <QuoteLink className="btn btn-yellow text-lg max-sm:w-full lg:px-10">Request A Quote <Arrow /></QuoteLink>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

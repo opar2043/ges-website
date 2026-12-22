@@ -1,4 +1,3 @@
-import { Motion } from "@/components/motion/Motion";
 import { EnginesAndPrices } from "@/components/sections/EnginesAndPrices";
 import { FindByModel } from "@/components/sections/FindByModel";
 import { Hero } from "@/components/sections/Hero";
@@ -31,7 +30,6 @@ export default function HomePage() {
       <Services />
       <Process />
       <WarrantyAndFaqs />
-      <Motion />
     </>
   );
 }

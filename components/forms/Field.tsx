@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { Panel } from "@/components/motion/kit";
 
 interface Shared { label: string; error?: string; hideLabel?: boolean; labelClass?: string; adornment?: ReactNode }
 
@@ -42,9 +43,9 @@ export const toOptions = (values: readonly string[]) => values.map((v) => ({ val
 
 export function MockSuccess({ children }: { children: ReactNode }) {
   return (
-    <div role="status" className="fade-slide rounded-2xl border border-yellow/60 bg-charcoal-deep/85 p-4 text-pearl">
+    <Panel role="status" className="rounded-2xl border border-yellow/60 bg-charcoal-deep/85 p-4 text-pearl">
       <p className="font-display font-bold text-white">{children}</p>
       <p className="mt-1 text-sm">Demo mode: your details were checked but not sent, because no enquiry backend is connected yet.</p>
-    </div>
+    </Panel>
   );
 }

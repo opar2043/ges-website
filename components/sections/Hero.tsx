@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
 import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { Award, Settings, ShieldCheck } from "lucide-react";
+import { HeroIn } from "@/components/motion/kit";
 import type { BrandSlug } from "@/data/brands";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -44,7 +44,7 @@ export function Hero() {
   preload("/images/hero/hero-engine-bmw-640.avif", { as: "image", type: "image/avif", imageSrcSet: ENGINE_AVIF, imageSizes: ENGINE_SIZES, fetchPriority: "high" });
 
   return (
-    <section data-hero aria-labelledby="hero-title" className="relative isolate -mt-20 overflow-hidden bg-[linear-gradient(180deg,#14181b_0%,#1d2226_52%,#0d1013_70%,#090c0e)] pt-28 pb-10 lg:pt-32 lg:pb-12">
+    <section aria-labelledby="hero-title" className="relative isolate -mt-20 overflow-hidden bg-[linear-gradient(180deg,#14181b_0%,#1d2226_52%,#0d1013_70%,#090c0e)] pt-28 pb-10 lg:pt-32 lg:pb-12">
       {/* Studio backdrop: side slats, yellow light strips and a reflective floor */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="stripes absolute top-20 left-0 h-[52%] w-[16%] [mask-image:linear-gradient(90deg,#000,transparent)]" />
@@ -57,47 +57,47 @@ export function Hero() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-20">
         <div className="grid items-center gap-x-6 lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)]">
           <div className="relative z-10">
-            <p data-hero-in="badge" className="pill mb-4 max-sm:gap-2 max-sm:px-3 max-sm:text-[clamp(11.5px,3.5vw,14px)]"><ShieldCheck aria-hidden="true" size={19} className="shrink-0" />UK’s Trusted Network For German Vehicles</p>
-            <div data-hero-shift="title">
+            <HeroIn as="p" className="pill mb-4 max-sm:gap-2 max-sm:px-3 max-sm:text-[clamp(11.5px,3.5vw,14px)]"><ShieldCheck aria-hidden="true" size={19} className="shrink-0" />UK’s Trusted Network For German Vehicles</HeroIn>
+            <HeroIn>
               <Heading as="h1" id="hero-title">German Engine <Accent><span className="block">Specialists</span></Accent></Heading>
-            </div>
-            <div data-hero-shift="copy">
+            </HeroIn>
+            <HeroIn>
               <p className="mt-5 max-w-[17em] font-display text-[clamp(1.45rem,1rem+1.8vw,2.45rem)] leading-[1.12] font-medium text-pearl">Rebuilt, Reconditioned Or Used Engines</p>
               <p className="mt-3.5 max-w-[34em] text-base text-pearl lg:text-lg">Get free German engine rebuilding or replacement engine quotes for your BMW, Mercedes-Benz, Audi or Volkswagen.</p>
-            </div>
-            <div data-hero-in="trust">
+            </HeroIn>
+            <HeroIn delay={0.08}>
               <TrustRow className="mt-6 max-sm:grid max-sm:grid-cols-3 max-sm:[&_li]:flex-col max-sm:[&_li]:items-start max-sm:[&_li]:gap-2 max-sm:[&_li]:pr-2 max-sm:[&_li]:text-[13px]" items={[
                 { icon: Settings, lines: ["Tested &", "Reliable"] },
                 { icon: ShieldCheck, lines: ["Trusted", "UK Suppliers"] },
                 { icon: Award, lines: ["Warranty", "Options"] },
               ]} />
-            </div>
+            </HeroIn>
           </div>
 
           <div className="relative mx-auto mt-6 aspect-[78/56] w-full max-w-[780px] lg:mt-0">
             <ul aria-label="Brands covered" className="absolute inset-0">
               {tiles.map(({ brand, box, lit, logo }, i) => (
-                <li key={brand} data-hero-in="tile" style={{ "--i": i } as CSSProperties} className={`absolute h-[34%] w-[23%] ${box}`}>
+                <HeroIn as="li" key={brand} delay={i * 0.06} className={`absolute h-[34%] w-[23%] ${box}`}>
                   <span className={`glass glass-dark ${lit} grid h-full w-full -skew-x-[9deg] -skew-y-[8deg] place-items-center glass-tile !bg-[linear-gradient(160deg,rgb(232_235_238/.3),rgb(60_67_73/.28)_55%,rgb(20_24_27/.4))] !shadow-none [--edge-w:1.5px] [--radius:clamp(12px,2.4vw,28px)]`}>
                     <BrandLogo brand={brand} className={`${logo} skew-x-[9deg] skew-y-[8deg]`} />
                     <span className="sr-only">{brand === "bmw" ? "BMW" : brand === "audi" ? "Audi" : brand === "volkswagen" ? "Volkswagen" : "Mercedes-Benz"}</span>
                   </span>
-                </li>
+                </HeroIn>
               ))}
             </ul>
             <Platform />
-            <div className="absolute inset-0">
+            <HeroIn className="absolute inset-0">
               <picture>
                 <source type="image/avif" srcSet={ENGINE_AVIF} sizes={ENGINE_SIZES} />
-                <img {...engineFallback} data-hero-shift="engine" alt="BMW engine with a black and yellow cover on a lit display platform" className="absolute bottom-[11%] left-[13%] h-auto w-[69%]" />
+                <img {...engineFallback} alt="BMW engine with a black and yellow cover on a lit display platform" className="absolute bottom-[11%] left-[13%] h-auto w-[69%]" />
               </picture>
-            </div>
+            </HeroIn>
           </div>
         </div>
 
-        <div id="quote" data-hero-in="form" className="relative z-10 mx-auto mt-6 max-w-[1100px] lg:mt-2">
+        <HeroIn id="quote" delay={0.12} className="relative z-10 mx-auto mt-6 max-w-[1100px] lg:mt-2">
           <QuoteForm />
-        </div>
+        </HeroIn>
       </div>
     </section>
   );

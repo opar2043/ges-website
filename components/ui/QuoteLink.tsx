@@ -1,12 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Anchor } from "@/components/motion/kit";
 import { QUOTE_EVENT, quoteHref, type QuotePrefill } from "@/lib/quote-link";
 
 /** Goes to the hero form and pre-fills it. Without JavaScript it is a normal link. */
 export function QuoteLink({ prefill, className, children, label }: { prefill?: QuotePrefill; className?: string; children: ReactNode; label?: string }) {
   return (
-    <a
+    <Anchor
       href={quoteHref(prefill)}
       aria-label={label}
       className={className}
@@ -19,6 +20,6 @@ export function QuoteLink({ prefill, className, children, label }: { prefill?: Q
       }}
     >
       {children}
-    </a>
+    </Anchor>
   );
 }

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { Car, CarFront, ChevronDown, CircleQuestionMark, FileText, Scale, Settings, ShieldCheck } from "lucide-react";
+import { Arrow, Reveal } from "@/components/motion/kit";
 import { germanBrands } from "@/data/brands";
 import { faqs } from "@/data/faqs";
-import { Arrow, Eyebrow, TrustRow } from "@/components/ui/bits";
+import { Eyebrow, TrustRow } from "@/components/ui/bits";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Accent, Heading } from "@/components/ui/Heading";
 import { QuoteLink } from "@/components/ui/QuoteLink";
@@ -47,7 +48,7 @@ export function WarrantyAndFaqs() {
           </div>
         </div>
 
-        <div id="get-quote" data-reveal className="glass glass-dark lit-bl mt-8 overflow-hidden [--radius:30px]">
+        <Reveal id="get-quote" className="glass glass-dark lit-bl mt-8 overflow-hidden [--radius:30px]">
           <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:p-10">
             <div>
               <Eyebrow>Get Your Quote</Eyebrow>
@@ -72,7 +73,7 @@ export function WarrantyAndFaqs() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

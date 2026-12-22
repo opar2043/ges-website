@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope, Playfair_Display } from "next/font/google";
+import { MotionProvider } from "@/components/motion/kit";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { CONTENT_APPROVED, SITE } from "@/data/site";
@@ -26,9 +27,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" className={`${inter.variable} ${manrope.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="btn btn-yellow !absolute top-2 left-2 z-[60] -translate-y-24 focus:translate-y-0">Skip To Content</a>
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
+        <noscript><style>{"[data-motion]{opacity:1!important;transform:none!important}"}</style></noscript>
       </body>
     </html>
   );

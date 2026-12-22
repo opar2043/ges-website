@@ -2,7 +2,7 @@
 
 Home page and vehicle model pages for a UK network of German engine specialists (BMW, Mercedes-Benz, Audi and Volkswagen).
 
-Built with Next.js, React, TypeScript and Tailwind CSS. Animations are plain CSS.
+Built with Next.js, React, TypeScript and Tailwind CSS. Animations use Motion (Framer Motion) and live in `components/motion/kit.tsx`.
 
 ## Run
 

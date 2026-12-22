@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { Info, Settings } from "lucide-react";
+import { Anchor, Arrow, Reveal } from "@/components/motion/kit";
 import { germanBrands } from "@/data/brands";
 import { engineGuides, formatPrice } from "@/data/engines";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Arrow, Pill, SampleLabel, Sweep } from "@/components/ui/bits";
+import { Pill, SampleLabel, Sweep } from "@/components/ui/bits";
 import { Accent, Heading } from "@/components/ui/Heading";
 import { QuoteLink } from "@/components/ui/QuoteLink";
 import { PriceGuide } from "./PriceGuide";
@@ -23,17 +24,17 @@ export function EnginesAndPrices() {
           <p className="mt-5 max-w-[50em]">Typical faults and guide rebuild prices for common engine families. Audi and Volkswagen engines are in the price guide below.</p>
 
           <div className="mt-8 grid gap-5 xl:grid-cols-2">
-            {guideBrands.map((b) => {
+            {guideBrands.map((b, i) => {
               const pearl = pearlBrands.has(b.slug);
               const rule = pearl ? "border-charcoal/25" : "border-pearl/25";
               return (
-                <article key={b.slug} data-reveal className={`glass min-w-0 ${pearl ? "glass-pearl on-pearl lit-tl lit-br" : "glass-dark"} p-3.5 [--radius:26px] sm:p-5`}>
+                <Reveal as="article" order={i} key={b.slug} className={`glass min-w-0 ${pearl ? "glass-pearl on-pearl lit-tl lit-br" : "glass-dark"} p-3.5 [--radius:26px] sm:p-5`}>
                   <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-2 pb-3">
                     <h3 className="flex items-center gap-3.5 text-[22px] font-extrabold sm:text-[27px] xl:text-[22px] 2xl:text-[27px]">
                       <BrandLogo brand={b.slug} className={b.slug === "audi" ? "h-8 w-20" : "size-12"} />
                       <span>{b.name} <Accent italic engraved={pearl}>Engines</Accent></span>
                     </h3>
-                    <a href={`#price-guide-${b.slug}`} className="arrow-link inline-flex min-h-11 items-center gap-2 rounded-lg font-display text-sm font-bold hover:underline 2xl:text-[15px]">View All {b.shortName} Engine Guides <span className={pearl ? "text-yellow-deep" : "text-yellow"}><Arrow size={19} /></span></a>
+                    <Anchor href={`#price-guide-${b.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg font-display text-sm font-bold hover:underline 2xl:text-[15px]">View All {b.shortName} Engine Guides <span className={pearl ? "text-yellow-deep" : "text-yellow"}><Arrow size={19} /></span></Anchor>
                   </header>
                   <ul className="grid gap-1.5">
                     {engineGuides.filter((e) => e.brand === b.slug).map((e) => (
@@ -50,14 +51,14 @@ export function EnginesAndPrices() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </Reveal>
               );
             })}
           </div>
-          <p data-reveal className="glass glass-dark mx-auto mt-8 flex max-w-[1330px] items-center gap-5 px-6 py-4 lg:px-14 lg:text-lg">
+          <Reveal as="p" className="glass glass-dark mx-auto mt-8 flex max-w-[1330px] items-center gap-5 px-6 py-4 lg:px-14 lg:text-lg">
             <Info aria-hidden="true" className="size-9 shrink-0 text-yellow" strokeWidth={1.6} />
             <span className="border-l-2 border-yellow pl-5">Guide figures for rebuilding only. The final cost depends on engine condition, parts and scope of work.</span>
-          </p>
+          </Reveal>
         </div>
       </div>
 

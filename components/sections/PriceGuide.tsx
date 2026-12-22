@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Car, ChevronDown, ChevronRight, Fuel, Gauge, Info, Package, Settings } from "lucide-react";
+import { Car, ChevronRight, Fuel, Gauge, Info, Package, Settings } from "lucide-react";
+import { Button, Chevron, Panel } from "@/components/motion/kit";
 import { germanBrands, type BrandSlug } from "@/data/brands";
 import { engineGuides, formatPrice, priceRows } from "@/data/engines";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -58,9 +59,9 @@ export function PriceGuide() {
     <div className="mt-8">
       <div role="tablist" aria-label="Price guide brand" onKeyDown={onKey} className="mx-auto grid max-w-[1200px] grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {germanBrands.map((b) => (
-          <button key={b.slug} type="button" role="tab" id={`price-tab-${b.slug}`} aria-selected={active === b.slug} aria-controls={`${prefix}${b.slug}`} tabIndex={active === b.slug ? 0 : -1} onClick={() => setActive(b.slug)} className={`btn !min-h-14 !gap-2.5 !px-3 text-sm sm:text-lg ${active === b.slug ? "btn-pearl" : "btn-dark"}`}>
+          <Button key={b.slug} type="button" role="tab" id={`price-tab-${b.slug}`} aria-selected={active === b.slug} aria-controls={`${prefix}${b.slug}`} tabIndex={active === b.slug ? 0 : -1} onClick={() => setActive(b.slug)} className={`btn !min-h-14 !gap-2.5 !px-3 text-sm sm:text-lg ${active === b.slug ? "btn-pearl" : "btn-dark"}`}>
             <BrandLogo brand={b.slug} className={b.slug === "audi" ? "h-5 w-14 sm:h-7 sm:w-20" : "size-8 sm:size-10"} />{b.name}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -68,7 +69,7 @@ export function PriceGuide() {
         const rows = priceRows[b.slug] ?? [];
         const popular = engineGuides.filter((e) => e.brand === b.slug);
         return (
-          <div key={b.slug} role="tabpanel" id={`${prefix}${b.slug}`} aria-labelledby={`price-tab-${b.slug}`} hidden={active !== b.slug} className="fade-slide mt-6 grid scroll-mt-24 gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
+          <Panel still={b.slug === "bmw"} show={active === b.slug} key={b.slug} role="tabpanel" id={`${prefix}${b.slug}`} aria-labelledby={`price-tab-${b.slug}`} hidden={active !== b.slug} className="mt-6 grid scroll-mt-24 gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
             <aside className="glass glass-dark flex flex-col overflow-hidden p-6">
               <div className="flex items-center gap-5 lg:block">
                 <BrandLogo brand={b.slug} className={`shrink-0 text-pearl ${b.slug === "audi" ? "w-24 lg:mx-auto lg:h-[104px] lg:w-40" : "size-20 lg:mx-auto lg:size-[104px]"}`} />
@@ -116,16 +117,16 @@ export function PriceGuide() {
                 </table>
               </div>
               {rows.length > firstRows && (
-                <button type="button" aria-expanded={showAll} aria-controls={`price-table-${b.slug}`} onClick={() => setShowAll(!showAll)} className="btn btn-dark mx-auto mt-4 !flex !min-h-11 !rounded-full text-[15px]">
-                  {showAll ? "Show Fewer Engines" : `Show All ${rows.length} Engines`}<ChevronDown aria-hidden="true" size={18} className={showAll ? "rotate-180" : ""} />
-                </button>
+                <Button type="button" aria-expanded={showAll} aria-controls={`price-table-${b.slug}`} onClick={() => setShowAll(!showAll)} className="btn btn-dark mx-auto mt-4 !flex !min-h-11 !rounded-full text-[15px]">
+                  {showAll ? "Show Fewer Engines" : `Show All ${rows.length} Engines`}<Chevron up={showAll} size={18} />
+                </Button>
               )}
               <p className="glass-row mt-4 flex items-center gap-4 rounded-2xl p-4 text-[15px]">
                 <Info aria-hidden="true" className="size-8 shrink-0" strokeWidth={1.6} />
                 <span className="border-l border-pearl/30 pl-4">Sample prices taken from the design mockups; supplier confirmation is pending. Rebuilding includes removal, rebuilding and refitting. The supplier confirms the exact engine, parts and any extra work before you proceed.</span>
               </p>
             </div>
-          </div>
+          </Panel>
         );
       })}
     </div>

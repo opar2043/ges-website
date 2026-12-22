@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 export function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
@@ -28,8 +28,6 @@ export function Tick({ className = "" }: { className?: string }) {
     </span>
   );
 }
-
-export const Arrow = ({ size = 20 }: { size?: number }) => <ArrowRight aria-hidden="true" size={size} className="arrow shrink-0" />;
 
 /** Shown beside every unverified price or figure. */
 export function SampleLabel({ pearl }: { pearl?: boolean }) {

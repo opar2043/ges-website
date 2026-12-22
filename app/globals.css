@@ -56,9 +56,8 @@
   margin-top: 1rem;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--color-yellow) 60%, var(--color-red) 60%);
-  transform-origin: left;
 }
-.heading-divider[data-align="center"] { margin-inline: auto; transform-origin: center; }
+.heading-divider[data-align="center"] { margin-inline: auto; }
 
 /* ---------- Glass materials ---------- */
 .glass {
@@ -179,7 +178,6 @@
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
 }
 .btn::before {
   content: "";
@@ -190,15 +188,12 @@
   pointer-events: none;
   background: linear-gradient(180deg, rgb(255 255 255 / .5), rgb(255 255 255 / .06) 46%, transparent 50%, rgb(255 255 255 / .16));
 }
-.btn::after {
-  content: "";
+.btn-shine {
   position: absolute;
   inset: -20% auto -20% -40%;
   width: 34%;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
-  transform: translateX(-60%) skewX(-20deg);
-  transition: transform .7s ease;
 }
 .btn-yellow {
   color: var(--color-charcoal);
@@ -219,19 +214,7 @@
   border: 1px solid #fff;
   box-shadow: inset 0 1px 1px #fff, inset 0 -4px 9px rgb(16 20 23 / .2), 0 0 22px -8px rgb(232 235 238 / .7);
 }
-.btn .arrow { transition: transform .25s ease; }
-@media (hover: hover) {
-  .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-  .btn:hover::after { transform: translateX(520%) skewX(-20deg); }
-  .btn-yellow:hover { box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), inset 0 -3px 8px rgb(125 97 0 / .35), 0 16px 34px -12px rgb(255 208 0 / .8); }
-  .btn:hover .arrow, .arrow-link:hover .arrow { transform: translateX(4px); }
-}
-.btn:active { transform: translateY(1px) scale(.985); filter: brightness(.95); }
-.arrow { transition: transform .25s ease; }
 .icon-btn { min-height: 44px; min-width: 44px; padding: .5rem; border-radius: 14px; }
-
-.lift { transition: transform .35s ease, box-shadow .35s ease; }
-@media (hover: hover) { .lift:hover { transform: translateY(-4px); } }
 
 /* ---------- Form controls ---------- */
 .field {
@@ -275,39 +258,15 @@ select.field {
   color: #fff;
 }
 
-/* ---------- Tabs / panels ---------- */
-.fade-slide { animation: fade-slide .35s ease both; }
-@keyframes fade-slide { from { opacity: 0; transform: translateY(10px); } }
-
 /* ---------- Scene helpers ---------- */
 .stripes { background: repeating-linear-gradient(115deg, rgb(232 235 238 / .075) 0 9px, transparent 9px 24px); }
 .scrollbar { scrollbar-width: thin; scrollbar-color: #aeb5bb rgb(232 235 238 / .08); }
 
-/* ---------- Motion: opacity and transform only, no library ---------- */
-.reveal-wait { opacity: 0; }
-.heading-divider.reveal-wait { opacity: 1; transform: scaleX(0); }
-.reveal-in { animation: rise .42s cubic-bezier(.2, .7, .3, 1) backwards; }
-.heading-divider.reveal-in { animation-name: draw; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes draw { from { transform: scaleX(0); } }
-@keyframes shift { from { transform: translateY(16px); } }
-
-/* Hero entrance starts with the first paint. The H1, copy and engine only move, so LCP is never delayed. */
-[data-hero-shift] { animation: shift .6s cubic-bezier(.2, .7, .3, 1) backwards; }
-[data-hero-in] { animation: rise .55s cubic-bezier(.2, .7, .3, 1) backwards; }
-[data-hero] [data-divider] { animation: draw .6s .1s ease-out backwards; }
-[data-hero-in="trust"] { animation-delay: .12s; }
-[data-hero-in="tile"] { animation-delay: calc(.12s + var(--i, 0) * .06s); }
-[data-hero-in="form"] { animation-delay: .25s; }
-
-/* ---------- Mobile drawer ---------- */
-.drawer { transform: translateX(100%); transition: transform .32s ease, overlay .32s allow-discrete, display .32s allow-discrete; }
-.drawer[open] { transform: none; }
-@starting-style { .drawer[open] { transform: translateX(100%); } }
-.drawer::backdrop { background: rgb(9 12 14 / .72); }
+/* Movement is done by Motion: see components/motion/kit.tsx */
+dialog::backdrop { background: rgb(9 12 14 / .72); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  [data-motion] { opacity: 1 !important; transform: none !important; }
 }

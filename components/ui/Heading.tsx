@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { DividerLine } from "@/components/motion/kit";
 
 export function HeadingDivider({ align = "left" }: { align?: "left" | "center" }) {
-  return <span className="heading-divider" data-divider data-align={align} aria-hidden="true" />;
+  return <DividerLine align={align} />;
 }
 
 interface HeadingProps {

@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Info } from "lucide-react";
-import { Motion } from "@/components/motion/Motion";
+import { Arrow, Reveal, SiteLink } from "@/components/motion/kit";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Arrow, Sweep } from "@/components/ui/bits";
+import { Sweep } from "@/components/ui/bits";
 import { Accent, Heading } from "@/components/ui/Heading";
 import { getBrand } from "@/data/brands";
 import { CONTENT_APPROVED, SITE } from "@/data/site";
@@ -65,7 +65,7 @@ export default async function VehiclePage({ params }: Props) {
             <BrandLogo brand={brand.slug} className={`mb-5 text-pearl ${brand.slug === "audi" ? "w-28" : "size-16"}`} />
             <Heading as="h1" className="!text-[clamp(2.1rem,1.3rem+3.2vw,3.7rem)]">{vehicle.name} <Accent italic>Replacement Engines</Accent></Heading>
             <p className="mt-5 max-w-[36em] text-lg">{vehicle.description}</p>
-            <Link href={quoteHref({ make: brand.slug, model: vehicle.slug })} className="btn btn-yellow mt-7 text-lg max-sm:w-full">Request A Quote <Arrow /></Link>
+            <SiteLink href={quoteHref({ make: brand.slug, model: vehicle.slug })} className="btn btn-yellow mt-7 text-lg max-sm:w-full">Request A Quote <Arrow /></SiteLink>
           </div>
           <figure className="glass glass-dark lit-br overflow-hidden p-6 [--radius:28px]">
             {vehicle.image ? (
@@ -78,18 +78,17 @@ export default async function VehiclePage({ params }: Props) {
         <div className="mt-16">
           <Heading>Other {brand.name} <Accent italic>Models</Accent></Heading>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((v) => (
-              <li key={v.slug} data-reveal>
-                <Link href={vehicleHref(v)} className="glass-row arrow-link flex min-h-[68px] items-center gap-4 rounded-2xl px-4 font-display text-lg font-bold text-white hover:border-yellow/60 hover:text-yellow">
+            {others.map((v, i) => (
+              <Reveal as="li" order={i % 3} key={v.slug}>
+                <SiteLink href={vehicleHref(v)} className="glass-row flex min-h-[68px] items-center gap-4 rounded-2xl px-4 font-display text-lg font-bold text-white hover:border-yellow/60 hover:text-yellow">
                   {v.image && <Image src={v.image} alt="" width={240} height={120} sizes="90px" className="h-11 w-[88px] object-contain" />}
                   <span className="flex-1">{v.name}</span><span className="text-yellow"><Arrow /></span>
-                </Link>
-              </li>
+                </SiteLink>
+              </Reveal>
             ))}
           </ul>
         </div>
       </div>
-      <Motion />
     </div>
   );
 }
