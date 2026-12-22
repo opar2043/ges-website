@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local settings
+.env*
+!.env.example
+*.pem
+.vercel/
+.claude/settings.local.json
+
+# Logs
+*.log
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Client design files: large and not needed to run the site
+GES_Developer_Handover.pdf
+GES_Homepage_UI_Images/
+
+# Old design screenshots
+docs/screenshots/
