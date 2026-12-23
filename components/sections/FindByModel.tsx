@@ -6,7 +6,7 @@ import { VehicleExplorer } from "./VehicleExplorer";
 
 export function FindByModel() {
   return (
-    <section id="models" aria-labelledby="models-title" className="relative isolate overflow-hidden bg-[radial-gradient(50%_30%_at_60%_100%,#20272d,transparent),linear-gradient(180deg,#0d1012,#0a0d0f)] py-12 sm:py-16 lg:py-24">
+    <section id="models" aria-labelledby="models-title" className="relative isolate overflow-clip bg-[radial-gradient(50%_30%_at_60%_100%,#20272d,transparent),linear-gradient(180deg,#0d1012,#0a0d0f)] py-12 sm:py-16 lg:py-24">
       <Sweep className="top-0 right-0 h-44 w-[66%] lg:h-56 lg:w-[38%]" />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-10">
         <Pill icon={<EngineIcon className="size-6" />}>German Engine Range</Pill>

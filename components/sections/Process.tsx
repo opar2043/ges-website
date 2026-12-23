@@ -21,7 +21,7 @@ const stepIcons = { gauge: Gauge, clipboard: ClipboardList };
 
 export function Process() {
   return (
-    <section aria-label="Checklist, Process And Planning" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0b0e10,#12171a_30%,#0b0e10)]">
+    <section aria-label="Checklist, Process And Planning" className="relative isolate overflow-clip bg-[linear-gradient(180deg,#0b0e10,#12171a_30%,#0b0e10)]">
       {/* UI 08: quotation checklist */}
       <div id="checklist" className="mx-auto max-w-[1480px] px-5 pt-16 pb-12 sm:px-8 lg:pt-20">
         <div className="grid items-center gap-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,.9fr)_minmax(0,.72fr)_minmax(0,1.32fr)] xl:gap-0">
@@ -36,7 +36,7 @@ export function Process() {
           <div className="relative xl:-mx-16 xl:h-full xl:min-h-[460px]">
             <Image src="/images/scenes/workshop-engine-bench-fade.webp" alt="BMW engine on a workshop bench with pistons and a head gasket" width={550} height={460} sizes="(min-width: 1280px) 560px, (min-width: 1024px) 48vw, 92vw" className="mx-auto w-full max-w-[560px] xl:absolute xl:top-1/2 xl:left-[58%] xl:w-[560px] xl:max-w-none xl:-translate-x-1/2 xl:-translate-y-1/2" />
           </div>
-          <Reveal className="glass glass-dark lit-br overflow-hidden lg:max-xl:col-span-2 [--radius:26px]">
+          <Reveal className="glass glass-dark lit-br overflow-clip lg:max-xl:col-span-2 [--radius:26px]">
             <header className="flex flex-wrap items-stretch border-b border-pearl/20">
               <div className="flex min-w-0 flex-1 basis-[300px] items-center gap-4 p-5">
                 <IconTile className="!size-[58px]"><ClipboardList size={32} strokeWidth={1.6} /></IconTile>

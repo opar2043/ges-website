@@ -69,7 +69,7 @@ export function PriceGuide() {
         const popular = engineGuides.filter((e) => e.brand === b.slug);
         return (
           <Panel still={b.slug === "bmw"} show={active === b.slug} key={b.slug} role="tabpanel" id={`${prefix}${b.slug}`} aria-labelledby={`price-tab-${b.slug}`} hidden={active !== b.slug} className="mt-6 grid scroll-mt-24 gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
-            <aside className="glass glass-dark flex flex-col overflow-hidden p-5 lg:p-6">
+            <aside className="glass glass-dark flex flex-col overflow-clip p-5 lg:p-6">
               <div className="flex items-center gap-4 lg:block">
                 <BrandLogo brand={b.slug} className={`shrink-0 text-pearl ${b.slug === "audi" ? "w-24 lg:mx-auto lg:h-[104px] lg:w-40" : "size-16 sm:size-20 lg:mx-auto lg:size-[104px]"}`} />
                 <div>

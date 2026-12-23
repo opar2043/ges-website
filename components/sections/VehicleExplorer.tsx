@@ -88,7 +88,7 @@ export function VehicleExplorer() {
       ) : (
         <Panel still={!filtered} key={`${brand}-${category}`} className={`mt-7 grid gap-5 has-[details[open]]:items-start md:grid-cols-2 ${grid} ${columns.length === 1 ? "!grid-cols-1" : ""}`}>
           {columns.map(({ brand: b, items }, i) => (
-            <Reveal as="article" order={i} key={b.slug} className={`glass glass-dark overflow-hidden p-2.5 [--radius:28px] ${i % 2 === 0 ? "lit-tl lit-br" : "lit-br red-2"}`}>
+            <Reveal as="article" order={i} key={b.slug} className={`glass glass-dark overflow-clip p-2.5 [--radius:28px] ${i % 2 === 0 ? "lit-tl lit-br" : "lit-br red-2"}`}>
               <div className="relative px-2.5 pt-2.5 max-md:flex max-md:min-h-[96px] max-md:items-center max-md:gap-3.5 lg:min-h-[222px] lg:px-3 lg:pt-3">
                 {b.frontImage ? (
                   <Image {...b.frontImage} src={b.frontImage.src.replace(".webp", "-corner.webp")} alt="" sizes="(min-width: 1024px) 290px, 60vw" className="absolute -top-1 -right-2.5 w-[36%] max-w-[330px] md:w-[74%] lg:w-[86%]" />

@@ -49,7 +49,7 @@ export function Navbar() {
       <nav ref={nav} aria-label="Main" className="glass glass-bar mx-auto flex max-w-[1440px] items-center gap-2 !rounded-t-none px-3 py-2.5 [--radius:26px] sm:gap-3 sm:px-6 lg:py-3 xl:px-7">
         <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg sm:gap-3">
           <Image src="/images/brands/ges-logo.webp" alt="" width={232} height={220} sizes="56px" className="h-8 w-auto xs:h-10 sm:h-12 lg:h-[54px]" />
-          <span className="font-display text-[13px] leading-[1.2] font-bold whitespace-nowrap text-white xs:text-[15px] sm:text-lg">German Engine<span className="max-sm:sr-only"> <br />Specialists</span></span>
+          <span className="font-display text-[13px] leading-[1.2] font-bold whitespace-nowrap text-white max-[359px]:w-min max-[359px]:whitespace-normal xs:text-[15px] sm:text-lg">German Engine<span className="max-sm:sr-only"> <br />Specialists</span></span>
         </Link>
         <span aria-hidden="true" className="mx-2 hidden h-11 w-px bg-pearl/45 xl:block" />
 

@@ -44,7 +44,7 @@ export function Hero() {
   preload("/images/hero/hero-engine-bmw-640.avif", { as: "image", type: "image/avif", imageSrcSet: ENGINE_AVIF, imageSizes: ENGINE_SIZES, fetchPriority: "high" });
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate -mt-20 overflow-hidden bg-[linear-gradient(180deg,#14181b_0%,#1d2226_52%,#0d1013_70%,#090c0e)] pt-28 pb-10 lg:pt-32 lg:pb-12">
+    <section aria-labelledby="hero-title" className="relative isolate -mt-20 overflow-clip bg-[linear-gradient(180deg,#14181b_0%,#1d2226_52%,#0d1013_70%,#090c0e)] pt-28 pb-10 lg:pt-32 lg:pb-12">
       {/* Studio backdrop: side slats, yellow light strips and a reflective floor */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="stripes absolute top-20 left-0 h-[52%] w-[16%] [mask-image:linear-gradient(90deg,#000,transparent)]" />
@@ -59,10 +59,9 @@ export function Hero() {
           <div className="relative z-10">
             <HeroIn as="p" className="pill mb-4 max-sm:gap-2 max-sm:px-3 max-sm:text-[clamp(11.5px,3.5vw,14px)]"><ShieldCheck aria-hidden="true" size={19} className="shrink-0" />UK’s Trusted Network For German Vehicles</HeroIn>
             <HeroIn>
-              <Heading as="h1" id="hero-title">German Engine <Accent><span className="block">Specialists</span></Accent></Heading>
+              <Heading as="h1" id="hero-title" second={<span className="mt-5 block max-w-[17em] text-[clamp(1.45rem,1rem+1.8vw,2.45rem)] leading-[1.12] font-medium tracking-normal text-pearl">Rebuilt, Reconditioned Or Used Engines</span>}>German Engine <Accent><span className="block">Specialists</span></Accent></Heading>
             </HeroIn>
             <HeroIn>
-              <p className="mt-5 max-w-[17em] font-display text-[clamp(1.45rem,1rem+1.8vw,2.45rem)] leading-[1.12] font-medium text-pearl">Rebuilt, Reconditioned Or Used Engines</p>
               <p className="mt-3.5 max-w-[34em] text-base text-pearl lg:text-lg">Get free German engine rebuilding or replacement engine quotes for your BMW, Mercedes-Benz, Audi or Volkswagen.</p>
             </HeroIn>
             <HeroIn delay={0.08}>

@@ -7,7 +7,7 @@ import { activeBrands } from "@/data/brands";
 import { modelOptions } from "@/data/models";
 import { QUOTE_EVENT, type QuotePrefill } from "@/lib/quote-link";
 import { submitQuote } from "@/lib/submit-quote";
-import { isRegistration, yearOptions } from "@/lib/validation";
+import { isPostcode, isRegistration, yearOptions } from "@/lib/validation";
 import { MockSuccess, SelectField, TextField, toOptions } from "./Field";
 
 type Tab = "registration" | "manual";
@@ -15,14 +15,20 @@ const tabs: { id: Tab; label: string; icon: typeof Car }[] = [
   { id: "registration", label: "By Registration", icon: CarFront },
   { id: "manual", label: "By Vehicle (Manual)", icon: Car },
 ];
-const empty = { registration: "", make: "", model: "", year: "", engine: "" };
+const empty = { registration: "", make: "", model: "", year: "", engine: "", postcode: "", service: "not-sure", symptoms: "" };
+const detailKeys = new Set(["postcode", "service", "symptoms"]);
+const services = [
+  { value: "rebuild", label: "Rebuild My Engine" },
+  { value: "supply-and-fit", label: "Supply And Fit" },
+  { value: "supply-only", label: "Supply Only" },
+];
 type Values = typeof empty;
 
 export function QuoteForm() {
   const [tab, setTab] = useState<Tab>("registration");
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Values>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "details" | "sending" | "done">("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -49,6 +55,8 @@ export function QuoteForm() {
   const set = (key: keyof Values, value: string) => {
     setValues((v) => ({ ...v, [key]: value, ...(key === "make" ? { model: "", engine: "" } : {}) }));
     setErrors((e) => ({ ...e, [key]: undefined }));
+    // Changing the vehicle goes back to the first step; changing the details stays on the second.
+    setStatus(detailKeys.has(key) ? "details" : "idle");
   };
 
   const onTabKey = (event: KeyboardEvent) => {
@@ -70,18 +78,27 @@ export function QuoteForm() {
       if (!values.model) found.model = "Select a model.";
       if (!values.year) found.year = "Select a year.";
     }
+    const second = status !== "idle";
+    if (second && !isPostcode(values.postcode)) found.postcode = "Enter a full UK postcode, for example SW1A 1AA.";
     setErrors(found);
     if (Object.keys(found).length) {
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
+    if (!second) {
+      setStatus("details");
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[name="postcode"]')?.focus({ preventScroll: true }));
+      return;
+    }
     setStatus("sending");
-    const { registration, ...manual } = values;
-    await submitQuote({ source: tab, fields: tab === "registration" ? { registration: registration.toUpperCase() } : manual });
+    const { registration, make, model, year, engine, ...details } = values;
+    await submitQuote({ source: tab, fields: { ...(tab === "registration" ? { registration: registration.toUpperCase() } : { make, model, year, engine }), ...details } });
     setStatus("done");
   };
 
   const models = modelOptions(values.make);
+
+  const details = status !== "idle";
 
   return (
     <div className="glass glass-liquid lit-bl lit-br white-2 p-4 sm:p-5 lg:px-8 lg:pt-4 lg:pb-6">
@@ -104,7 +121,7 @@ export function QuoteForm() {
       </div>
 
       <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-3.5">
-        <div className={`grid gap-3.5 ${tab === "registration" ? "lg:grid-cols-[1.55fr_1fr]" : "lg:grid-cols-[2.2fr_1fr]"}`}>
+        <div className={`grid gap-3.5 ${details ? "" : tab === "registration" ? "lg:grid-cols-[1.55fr_1fr]" : "lg:grid-cols-[2.2fr_1fr]"}`}>
           <Panel still show={tab === "registration"} role="tabpanel" id="quote-panel-registration" aria-labelledby="quote-tab-registration" hidden={tab !== "registration"} className="relative">
             <span aria-hidden="true" className="absolute top-0 left-0 z-10 grid h-[60px] w-16 place-items-center rounded-l-[16px] bg-[#0a2a8c] pt-1 text-center text-sm font-bold text-white">
               <svg viewBox="0 0 40 40" className="size-7" fill="#ffd000">
@@ -122,10 +139,21 @@ export function QuoteForm() {
               <TextField label="Engine Code (Optional)" labelClass="text-white whitespace-nowrap max-xs:text-[13px]" value={values.engine} onChange={(e) => set("engine", e.target.value)} placeholder="e.g. N47" maxLength={40} />
             </div>
           </Panel>
-          <Button type="submit" disabled={status === "sending"} className={`btn btn-yellow !min-h-[60px] !gap-2 !px-2 text-sm whitespace-nowrap xs:text-lg ${tab === "manual" ? "lg:self-end" : "self-start"}`}>
-            {status === "sending" ? "Checking…" : "Request Free Engine Quotes"} <Arrow />
-          </Button>
+          {!details && <Button type="submit" className={`btn btn-yellow !min-h-[60px] !gap-2 !px-2 text-sm whitespace-nowrap xs:text-lg ${tab === "manual" ? "lg:self-end" : "self-start"}`}>
+            Request Free Engine Quotes <Arrow />
+          </Button>}
         </div>
+        {details && (
+          <Panel className="mt-4 border-t border-pearl/30 pt-4">
+            <p className="mb-3 font-display font-bold text-white">Add Your Postcode, Symptoms And Preferred Service</p>
+            <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.8fr]">
+              <TextField label="Vehicle Postcode" name="postcode" labelClass="text-white" error={errors.postcode} value={values.postcode} onChange={(e) => set("postcode", e.target.value)} placeholder="e.g. SW1A 1AA" autoComplete="postal-code" maxLength={8} />
+              <SelectField label="Preferred Service" name="service" labelClass="text-white" value={values.service === "not-sure" ? "" : values.service} onChange={(e) => set("service", e.target.value || "not-sure")} placeholder="Not Sure" options={services} />
+              <div className="sm:max-lg:col-span-2"><TextField label="Symptoms Or Garage Advice (Optional)" name="symptoms" labelClass="text-white" value={values.symptoms} onChange={(e) => set("symptoms", e.target.value)} placeholder="e.g. knocking noise" maxLength={500} /></div>
+            </div>
+            <Button type="submit" disabled={status === "sending"} className="btn btn-yellow mt-4 w-full !min-h-14 text-base">{status === "sending" ? "Checking…" : "Send My Enquiry"} <Arrow /></Button>
+          </Panel>
+        )}
         {status === "done" && <div className="mt-3.5"><MockSuccess>Your vehicle details look complete.</MockSuccess></div>}
       </form>
     </div>

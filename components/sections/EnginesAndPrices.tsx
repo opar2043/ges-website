@@ -20,7 +20,7 @@ const features = [
 
 export function EnginesAndPrices() {
   return (
-    <section aria-label="Engines And Prices" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0a0d0f,#12171a_40%,#0a0d0f)]">
+    <section aria-label="Engines And Prices" className="relative isolate overflow-clip bg-[linear-gradient(180deg,#0a0d0f,#12171a_40%,#0a0d0f)]">
       <div id="engines" className="relative isolate py-12 sm:py-16 lg:pt-20">
         <Sweep className="top-0 right-0 h-44 w-[66%] lg:h-60 lg:w-[48%]" />
         <Image src="/images/scenes/ges-engine-cover-corner.webp" alt="" width={1240} height={624} sizes="(min-width: 1024px) 46vw, 90vw" className="absolute top-0 right-0 -z-10 w-[80%] opacity-30 lg:w-[45%] lg:max-w-[720px] lg:opacity-100" />

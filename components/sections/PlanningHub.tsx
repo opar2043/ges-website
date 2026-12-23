@@ -14,8 +14,8 @@ const serif = { fontFamily: "var(--font-serif)" };
 const logistics = [
   { icon: Truck, title: "Recovery", body: "Arrange collection if the vehicle is non-running or unsafe to drive." },
   { icon: Warehouse, title: "Access", body: "Confirm access, height and space for collection or workshop delivery." },
-  { icon: Package, title: "Storage", body: "Short-term storage can be arranged if parts or workshop time are not yet available." },
-  { icon: Route, title: "Delivery Coordination", body: "Confirm engine delivery to your workshop or our network specialist." },
+  { icon: Package, title: "Storage", body: "Discuss any storage arrangements before agreeing to removal or delivery." },
+  { icon: Route, title: "Delivery Coordination", body: "Coordinate delivery with workshop space and the agreed installation date." },
   { icon: CalendarDays, title: "Workshop Availability", body: "Agree a realistic booking date, estimated duration and handover plan." },
 ];
 const reasons = [
@@ -41,7 +41,7 @@ export function PlanningHub() {
           <div className="lg:max-xl:col-span-2"><StepRail /></div>
 
           <article id="compatibility" className="glass glass-pearl on-pearl p-5 lg:max-xl:col-span-2 sm:p-6">
-            <header className="flex items-center gap-4"><IconTile><EngineIcon className="size-9" /></IconTile><div><h3 style={serif} className="text-[clamp(1.4rem,1.1rem+.9vw,1.75rem)] leading-tight font-bold">German Engine Compatibility Check</h3><p className="mt-1 text-[15px]">Share your vehicle and engine details so we can confirm the right engine, collection and fitting plan.</p></div></header>
+            <header className="flex items-center gap-4"><IconTile><EngineIcon className="size-9" /></IconTile><div><h3 style={serif} className="text-[clamp(1.4rem,1.1rem+.9vw,1.75rem)] leading-tight font-bold">German Engine Compatibility Check</h3><p className="mt-1 text-[15px]">Share your vehicle and engine details so a provider can confirm the right engine, collection and fitting plan.</p></div></header>
             <CompatibilityForm />
           </article>
 
@@ -58,7 +58,7 @@ export function PlanningHub() {
           </article>
 
           <article id="calculator" className="glass glass-dark lit-br p-5 xl:-mt-6 [--radius:26px]">
-            <header className="flex items-center gap-4"><IconTile><CalculatorIcon size={34} strokeWidth={1.5} /></IconTile><h3 style={serif} className="text-[1.45rem] leading-tight font-bold text-white">German Engine Repair And Replacement Cost Calculator</h3></header>
+            <header className="flex items-center gap-4"><IconTile><CalculatorIcon size={34} strokeWidth={1.5} /></IconTile><div><Heading face="serif" className="!text-[1.45rem] !leading-tight">German Engine Repair And Replacement Cost Calculator</Heading></div></header>
             <p className="mt-3 text-sm">Explore possible repair and replacement scenarios before requesting a personalised quotation. Select your symptoms and add vehicle context to compare indicative costs and the practical options available.</p>
             <Calculator />
             <p className="mt-4 text-sm">The calculator provides guidance, not a diagnosis or a binding quote. Actual work depends on inspection, engine identification and the selected provider’s terms. An uncertain result should lead to specialist assessment, rather than an automatic engine replacement recommendation.</p>

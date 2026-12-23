@@ -14,6 +14,8 @@ interface HeadingProps {
   italic?: boolean;
   align?: "left" | "center";
   className?: string;
+  /** Second line of the same heading, shown below the divider. */
+  second?: ReactNode;
 }
 
 const sizes = {
@@ -23,7 +25,7 @@ const sizes = {
 };
 
 /** Every H1 and H2 on the site goes through here, so the divider can never be missed. */
-export function Heading({ as: Tag = "h2", id, children, face = "sans", italic, align = "left", className = "" }: HeadingProps) {
+export function Heading({ as: Tag = "h2", id, children, face = "sans", italic, align = "left", className = "", second }: HeadingProps) {
   return (
     <>
       <Tag
@@ -32,8 +34,9 @@ export function Heading({ as: Tag = "h2", id, children, face = "sans", italic, a
         className={`${sizes[Tag]} text-white ${italic ? "italic" : ""} ${align === "center" ? "text-center" : ""} ${className}`}
       >
         {children}
+        {second && <><HeadingDivider align={align} /><span className="sr-only"> • </span>{second}</>}
       </Tag>
-      <HeadingDivider align={align} />
+      {!second && <HeadingDivider align={align} />}
     </>
   );
 }

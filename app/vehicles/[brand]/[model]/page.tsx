@@ -45,7 +45,7 @@ export default async function VehiclePage({ params }: Props) {
   };
 
   return (
-    <div className="relative isolate -mt-20 overflow-hidden bg-[linear-gradient(180deg,#14181b,#0a0d0f)] pt-28 pb-20">
+    <div className="relative isolate -mt-20 overflow-clip bg-[linear-gradient(180deg,#14181b,#0a0d0f)] pt-28 pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <Sweep className="top-0 right-0 h-64 w-[60%]" />
       <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
@@ -67,7 +67,7 @@ export default async function VehiclePage({ params }: Props) {
             <p className="mt-5 max-w-[36em] text-lg">{vehicle.description}</p>
             <SiteLink href={quoteHref({ make: brand.slug, model: vehicle.slug })} className="btn btn-yellow mt-7 text-lg max-sm:w-full">Request A Quote <Arrow /></SiteLink>
           </div>
-          <figure className="glass glass-dark lit-br overflow-hidden p-6 [--radius:28px]">
+          <figure className="glass glass-dark lit-br overflow-clip p-6 [--radius:28px]">
             {vehicle.image ? (
               <Image src={vehicle.image} alt={`Representative ${vehicle.category === "SUV" ? "SUV" : vehicle.category.toLowerCase()} for the ${vehicle.name} listing`} width={240} height={120} preload sizes="360px" className="mx-auto h-auto w-full max-w-[360px] py-8" />
             ) : <p className="grid h-60 place-items-center border border-dashed border-pearl/50">Placeholder: {vehicle.name} image</p>}

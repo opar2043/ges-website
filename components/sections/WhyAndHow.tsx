@@ -20,7 +20,7 @@ const steps = [
 
 export function WhyAndHow() {
   return (
-    <section aria-label="Why Choose Us And How It Works" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0c0f11,#15191d_45%,#0c0f11)]">
+    <section aria-label="Why Choose Us And How It Works" className="relative isolate overflow-clip bg-[linear-gradient(180deg,#0c0f11,#15191d_45%,#0c0f11)]">
       <div className="relative py-12 sm:py-16 lg:py-24">
         <Sweep className="top-0 right-0 h-44 w-[70%] lg:h-60" />
         <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
@@ -52,9 +52,9 @@ export function WhyAndHow() {
 
           <ul className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-5 lg:mt-12 lg:gap-6">
             {photos.map((p, i) => (
-              <Reveal as="li" lift order={i} key={p.title} className="glass glass-pearl overflow-hidden [--radius:18px] sm:[--radius:26px]">
+              <Reveal as="li" lift order={i} key={p.title} className="glass glass-pearl overflow-clip [--radius:18px] sm:[--radius:26px]">
                 <figure>
-                  <div className="aspect-[1.15] overflow-hidden bg-charcoal sm:aspect-[1.52]">
+                  <div className="aspect-[1.15] overflow-clip bg-charcoal sm:aspect-[1.52]">
                     <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 1240px) 380px, 32vw" className="h-full w-full object-cover" />
                   </div>
                   <figcaption className="flex gap-2 px-2 py-3 text-charcoal sm:gap-3 sm:px-5 sm:py-4">
