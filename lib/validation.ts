@@ -4,6 +4,9 @@ export const isRegistration = (value: string) => {
   return /^[A-Z0-9]{2,7}$/i.test(plate) && /[A-Z]/i.test(plate) && /\d/.test(plate);
 };
 
+export const isPostcode = (value: string) =>
+  /^(GIR ?0AA|[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2})$/i.test(value.trim());
+
 const FIRST_YEAR = 1995;
 
 export const yearOptions = (): string[] => {

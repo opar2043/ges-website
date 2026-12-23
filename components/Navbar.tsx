@@ -46,7 +46,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-2 sm:px-4 lg:px-10">
-      <nav ref={nav} aria-label="Main" className="glass glass-dark mx-auto flex max-w-[1440px] items-center gap-2 !rounded-t-none px-3 py-2.5 [--radius:26px] [--fill:linear-gradient(155deg,#2c3339,#101417)] sm:gap-3 sm:px-6 lg:py-3 xl:px-7">
+      <nav ref={nav} aria-label="Main" className="glass glass-bar mx-auto flex max-w-[1440px] items-center gap-2 !rounded-t-none px-3 py-2.5 [--radius:26px] sm:gap-3 sm:px-6 lg:py-3 xl:px-7">
         <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg sm:gap-3">
           <Image src="/images/brands/ges-logo.webp" alt="" width={232} height={220} sizes="56px" className="h-8 w-auto xs:h-10 sm:h-12 lg:h-[54px]" />
           <span className="font-display text-[13px] leading-[1.2] font-bold whitespace-nowrap text-white xs:text-[15px] sm:text-lg">German Engine<span className="max-sm:sr-only"> <br />Specialists</span></span>

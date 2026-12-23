@@ -10,7 +10,7 @@ export const SITE = {
 } as const;
 
 /**
- * Prices and copy are transcribed from mockups and not yet verified.
+ * Pictures, brand badges and model pages are still interim.
  * While false, every page is served with noindex and the sitemap is empty.
  * Set to true only after the client approves the content.
  */

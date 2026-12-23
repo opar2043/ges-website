@@ -1,11 +1,13 @@
 import Image from "next/image";
-import { Award, ChevronRight, ClipboardList, FileText, Layers, ShieldCheck } from "lucide-react";
+import { Award, ChevronRight, ClipboardList, FileText, Gauge, Layers, ShieldCheck } from "lucide-react";
 import { Arrow, Reveal } from "@/components/motion/kit";
+import { guides } from "@/data/guides";
 import { quotationChecklist, rebuildSteps } from "@/data/process";
-import { Eyebrow, IconTile, Tick } from "@/components/ui/bits";
+import { Eyebrow, IconTile, ReadMore, Tick } from "@/components/ui/bits";
 import { Accent, Heading } from "@/components/ui/Heading";
 import { EngineIcon } from "@/components/ui/icons";
 import { QuoteLink } from "@/components/ui/QuoteLink";
+import { PlanningHub } from "./PlanningHub";
 
 const serif = { fontFamily: "var(--font-serif)" };
 
@@ -15,9 +17,11 @@ const promises = [
   { icon: FileText, lines: ["Written Terms", "& Warranty"] },
 ];
 
+const stepIcons = { gauge: Gauge, clipboard: ClipboardList };
+
 export function Process() {
   return (
-    <section aria-label="Checklist And Process" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0b0e10,#12171a_30%,#0b0e10)]">
+    <section aria-label="Checklist, Process And Planning" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0b0e10,#12171a_30%,#0b0e10)]">
       {/* UI 08: quotation checklist */}
       <div id="checklist" className="mx-auto max-w-[1480px] px-5 pt-16 pb-12 sm:px-8 lg:pt-20">
         <div className="grid items-center gap-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,.9fr)_minmax(0,.72fr)_minmax(0,1.32fr)] xl:gap-0">
@@ -40,33 +44,35 @@ export function Process() {
               </div>
               <p className="flex items-center gap-3 rounded-bl-[26px] border-b border-l border-yellow/50 bg-[linear-gradient(200deg,rgb(255_208_0/.14),transparent)] px-5 py-3 text-sm leading-snug max-sm:w-full max-sm:rounded-none max-sm:border-l-0"><Award aria-hidden="true" size={34} strokeWidth={1.6} className="shrink-0 text-yellow" /><span className="sm:max-w-[9em]">Use this checklist to compare suppliers</span></p>
             </header>
-            <ul className="grid gap-x-8 gap-y-2.5 p-5 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(5,auto)]">
+            <ul className="grid gap-x-8 gap-y-2.5 p-5 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(8,auto)]">
               {quotationChecklist.map((c) => <li key={c.title} className="flex gap-3.5 text-[15px] leading-snug"><Tick className="mt-0.5" /><span><strong className="font-semibold text-white">{c.title}</strong><br /><span className="text-sm">{c.note}</span></span></li>)}
             </ul>
           </Reveal>
         </div>
+        <ReadMore className="mt-8" title="What A Useful Quotation Should Cover" paragraphs={guides.quotation} />
       </div>
 
       {/* UI 08: rebuild process */}
-      <div id="rebuild-process" className="relative border-t border-yellow/45 pt-12 pb-16 lg:pt-14 lg:pb-24">
-        <div className="mx-auto max-w-[1480px] px-5 sm:px-8">
+      <div id="rebuild-process" className="relative border-t border-yellow/45 py-12 lg:py-14">
+        <div className="mx-auto max-w-[1480px] px-4 sm:px-8">
           <div className="grid items-center gap-8 xl:grid-cols-[minmax(0,.4fr)_minmax(0,1fr)]">
             <div>
               <Eyebrow>The Rebuild Process</Eyebrow>
               <Heading face="serif" className="xl:!text-[2.35rem]">How German Engine Rebuilding <Accent italic>Works</Accent> At A Specialist Workshop</Heading>
               <p className="mt-5 max-w-[40em]">Your engine is inspected, repaired and rebuilt to an agreed specification, then tested and documented.</p>
             </div>
-            <ol className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6 xl:gap-3">
+            <ol className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8 xl:gap-2">
               {rebuildSteps.map((s, i) => {
+                const Icon = s.icon ? stepIcons[s.icon] : null;
                 return (
-                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 6 - i }} className="glass glass-dark lit-bl flex flex-col p-3 pb-4 xl:px-3 [--radius:18px]">
+                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 8 - i }} className="glass glass-dark lit-bl flex flex-col p-3 pb-4 xl:px-1.5 [--radius:18px]">
                     <span className="w-fit rounded-lg border border-yellow/70 bg-yellow/10 px-2 font-display text-[15px] font-bold text-yellow italic">0{i + 1}</span>
                     <span className="my-2 grid h-[74px] place-items-center">
-                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className="max-h-[74px] w-auto max-w-full object-contain" /> : <ClipboardList aria-hidden="true" size={58} strokeWidth={1.1} className="text-yellow" />}
+                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className="max-h-[74px] w-auto max-w-full object-contain" /> : Icon && <Icon aria-hidden="true" size={58} strokeWidth={1.1} className="text-yellow" />}
                     </span>
                     <h3 className="text-[15px] leading-tight xs:text-[17px] font-bold text-white xl:text-[14px] 2xl:text-[16px]">{s.title}</h3>
                     <p className="mt-1.5 text-sm leading-snug xl:text-[13px]">{s.body}</p>
-                    {i < 5 && <ChevronRight aria-hidden="true" size={24} strokeWidth={3} className="absolute top-[42%] -right-[19px] z-10 hidden text-yellow xl:block" />}
+                    {i < 7 && <ChevronRight aria-hidden="true" size={24} strokeWidth={3} className="absolute top-[42%] -right-[17px] z-10 hidden text-yellow xl:block" />}
                   </Reveal>
                 );
               })}
@@ -80,8 +86,10 @@ export function Process() {
             </Reveal>
             <QuoteLink className="btn btn-yellow !min-h-16 text-lg lg:px-8">Request A Detailed Quotation <Arrow /></QuoteLink>
           </div>
+          <ReadMore className="mt-6" title="The Rebuilding Process In Full" paragraphs={guides.process} />
         </div>
       </div>
+      <PlanningHub />
     </section>
   );
 }

@@ -30,8 +30,6 @@ Other commands: `npm run lint`, `npm run typecheck`, and `npm run images` (run i
 
 - [ ] Replace the temporary pictures in `public/images`, keeping the file names, then run `npm run images`
 - [ ] Replace the redrawn brand badges in `components/ui/BrandLogo.tsx` with official files
-- [ ] Confirm prices in `data/engines.ts`, then remove the "Sample Data" labels
-- [ ] Add the four missing answers in `data/faqs.ts`
 - [ ] Connect the quote form in `lib/submit-quote.ts` (it sends nothing yet)
 - [ ] Set the phone number in `data/site.ts`
 - [ ] Set `CONTENT_APPROVED` to `true` in `data/site.ts`, and `verified: true` for each approved model in `data/vehicles.ts`. Until then, search engines are blocked

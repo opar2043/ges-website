@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { Car, CarFront } from "lucide-react";
 import { Arrow, Button, Panel } from "@/components/motion/kit";
 import { activeBrands } from "@/data/brands";
-import { vehiclesByBrand } from "@/data/vehicles";
+import { modelOptions } from "@/data/models";
 import { QUOTE_EVENT, type QuotePrefill } from "@/lib/quote-link";
 import { submitQuote } from "@/lib/submit-quote";
 import { isRegistration, yearOptions } from "@/lib/validation";
@@ -81,10 +81,10 @@ export function QuoteForm() {
     setStatus("done");
   };
 
-  const models = vehiclesByBrand(values.make as never).map((v) => ({ value: v.slug, label: v.model }));
+  const models = modelOptions(values.make);
 
   return (
-    <div className="glass glass-liquid p-4 sm:p-5 lg:px-8 lg:pt-4 lg:pb-6">
+    <div className="glass glass-liquid lit-bl lit-br white-2 p-4 sm:p-5 lg:px-8 lg:pt-4 lg:pb-6">
       <div role="tablist" aria-label="Choose how to find your vehicle" onKeyDown={onTabKey} className="grid grid-cols-2 gap-1 rounded-[18px] border-b border-pearl/35 max-lg:border max-lg:border-pearl/25 lg:max-w-none lg:grid-cols-[minmax(0,18rem)_minmax(0,18rem)] lg:rounded-none">
         {tabs.map(({ id, label, icon: Icon }) => (
           <Button

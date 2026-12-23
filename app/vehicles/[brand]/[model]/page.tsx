@@ -48,7 +48,7 @@ export default async function VehiclePage({ params }: Props) {
     <div className="relative isolate -mt-20 overflow-hidden bg-[linear-gradient(180deg,#14181b,#0a0d0f)] pt-28 pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <Sweep className="top-0 right-0 h-64 w-[60%]" />
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 text-sm">
             {crumbs.map((c, i) => (

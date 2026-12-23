@@ -54,7 +54,7 @@ export function Hero() {
         <div className="absolute bottom-[14%] left-0 hidden h-2 w-32 -rotate-[20deg] bg-yellow shadow-[0_0_24px_rgb(255_208_0/.4)] lg:block" />
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 xl:px-20">
         <div className="grid items-center gap-x-6 lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)]">
           <div className="relative z-10">
             <HeroIn as="p" className="pill mb-4 max-sm:gap-2 max-sm:px-3 max-sm:text-[clamp(11.5px,3.5vw,14px)]"><ShieldCheck aria-hidden="true" size={19} className="shrink-0" />UK’s Trusted Network For German Vehicles</HeroIn>
@@ -66,7 +66,7 @@ export function Hero() {
               <p className="mt-3.5 max-w-[34em] text-base text-pearl lg:text-lg">Get free German engine rebuilding or replacement engine quotes for your BMW, Mercedes-Benz, Audi or Volkswagen.</p>
             </HeroIn>
             <HeroIn delay={0.08}>
-              <TrustRow className="mt-6 max-sm:grid max-sm:grid-cols-3 max-sm:[&_li]:flex-col max-sm:[&_li]:items-start max-sm:[&_li]:gap-2 max-sm:[&_li]:pr-2 max-sm:[&_li]:text-[13px]" items={[
+              <TrustRow className="mt-6" items={[
                 { icon: Settings, lines: ["Tested &", "Reliable"] },
                 { icon: ShieldCheck, lines: ["Trusted", "UK Suppliers"] },
                 { icon: Award, lines: ["Warranty", "Options"] },
@@ -78,7 +78,7 @@ export function Hero() {
             <ul aria-label="Brands covered" className="absolute inset-0">
               {tiles.map(({ brand, box, lit, logo }, i) => (
                 <HeroIn as="li" key={brand} delay={i * 0.06} className={`absolute h-[34%] w-[23%] ${box}`}>
-                  <span className={`glass glass-dark ${lit} grid h-full w-full -skew-x-[9deg] -skew-y-[8deg] place-items-center glass-tile !bg-[linear-gradient(160deg,rgb(232_235_238/.3),rgb(60_67_73/.28)_55%,rgb(20_24_27/.4))] !shadow-none [--edge-w:1.5px] [--radius:clamp(12px,2.4vw,28px)]`}>
+                  <span className={`glass glass-dark ${lit} grid h-full w-full -skew-x-[9deg] -skew-y-[8deg] place-items-center glass-tile backdrop-blur-[6px] [--radius:clamp(12px,2.4vw,28px)]`}>
                     <BrandLogo brand={brand} className={`${logo} skew-x-[9deg] skew-y-[8deg]`} />
                     <span className="sr-only">{brand === "bmw" ? "BMW" : brand === "audi" ? "Audi" : brand === "volkswagen" ? "Volkswagen" : "Mercedes-Benz"}</span>
                   </span>
@@ -97,6 +97,13 @@ export function Hero() {
 
         <HeroIn id="quote" delay={0.12} className="relative z-10 mx-auto mt-6 max-w-[1100px] lg:mt-2">
           <QuoteForm />
+          <div className="mt-6 grid gap-x-10 gap-y-3 text-[15px] text-pearl lg:grid-cols-2">
+            <div className="grid content-start gap-3">
+              <p>Compare rebuilding your existing engine, having a replacement supplied and fitted, or buying an engine for your own garage to install.</p>
+              <p>Enter your registration to start, or choose your vehicle manually. You do not need to know the engine code or decide which repair is right before asking for help.</p>
+            </div>
+            <p>Your enquiry is shared with eligible registered independent UK suppliers, prioritising nearby providers. Eligible suppliers with suitable stock or service availability may contact you with quotations, and you choose whether to proceed. Engine supply, work and warranty are agreed directly with your selected supplier.</p>
+          </div>
         </HeroIn>
       </div>
     </section>

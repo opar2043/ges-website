@@ -1,94 +1,169 @@
 import type { BrandSlug } from "./brands";
 
-/** Every figure below is transcribed from the mockups (UI 04 and UI 05). None is verified. */
+/** Text and prices come from home-content.md. */
+export const PRICES_UPDATED = "25 November 2026";
+
 export interface EngineGuide {
   brand: BrandSlug;
   code: string;
   spec: string;
-  power: string;
-  faults: string;
+  fuel: string;
+  title: string;
+  body: string;
   rebuildFrom: number;
+  /** Illustration. M271, EA837 and EA111 borrow a similar engine until their own pictures arrive. */
   image: string;
-  verified: boolean;
 }
 
 export const engineGuides: EngineGuide[] = [
-  { brand: "bmw", code: "N47", spec: "2.0 Diesel", power: "143–218 PS", faults: "Timing chain wear, chain stretch and rattle on startup.", rebuildFrom: 2000, image: "/images/engines/bmw-n47.webp", verified: false },
-  { brand: "bmw", code: "B47", spec: "2.0 Diesel", power: "116–231 PS", faults: "EGR and intake deposits, DPF issues, oil leaks.", rebuildFrom: 3500, image: "/images/engines/bmw-b47.webp", verified: false },
-  { brand: "bmw", code: "N57", spec: "3.0 Diesel", power: "204–381 PS", faults: "Timing chain, EGR and coolant-related issues.", rebuildFrom: 5000, image: "/images/engines/bmw-n57.webp", verified: false },
-  { brand: "mercedes-benz", code: "OM651", spec: "2.1 Diesel", power: "136–204 PS", faults: "Timing chain wear, injector issues and oil leaks.", rebuildFrom: 2200, image: "/images/engines/mercedes-benz-om651.webp", verified: false },
-  { brand: "mercedes-benz", code: "OM642", spec: "3.0 Diesel", power: "211–265 PS", faults: "Inlet manifold, swirl flap and EGR problems.", rebuildFrom: 4000, image: "/images/engines/mercedes-benz-om642.webp", verified: false },
-  { brand: "mercedes-benz", code: "M274", spec: "2.0 Petrol", power: "156–245 PS", faults: "Timing chain wear, misfires and oil consumption.", rebuildFrom: 3800, image: "/images/engines/mercedes-benz-m274.webp", verified: false },
-  { brand: "audi", code: "2.0 TDI (EA288)", spec: "2.0 Diesel", power: "150–204 PS", faults: "EGR and DPF issues, AdBlue and emissions faults.", rebuildFrom: 2800, image: "/images/engines/volkswagen-ea288.webp", verified: false }, // The mockup shows a car here. Same EA288 family as Volkswagen, so its engine picture is used.
-  { brand: "audi", code: "3.0 TDI (EA897)", spec: "3.0 Diesel", power: "204–286 PS", faults: "Timing chain, oil cooler and EGR problems.", rebuildFrom: 4500, image: "/images/engines/audi-ea897.webp", verified: false },
-  { brand: "audi", code: "2.0 TFSI (EA888)", spec: "2.0 Petrol", power: "190–310 PS", faults: "High oil consumption, PCV and timing chain wear.", rebuildFrom: 3500, image: "/images/engines/audi-ea888.webp", verified: false },
-  { brand: "volkswagen", code: "2.0 TDI (EA288)", spec: "2.0 Diesel", power: "110–204 PS", faults: "EGR, DPF and AdBlue system issues.", rebuildFrom: 2600, image: "/images/engines/volkswagen-ea288.webp", verified: false },
-  { brand: "volkswagen", code: "1.6 TDI (EA189)", spec: "1.6 Diesel", power: "90–115 PS", faults: "EGR and DPF blockages, injector and boost issues.", rebuildFrom: 2200, image: "/images/engines/volkswagen-ea189.webp", verified: false },
-  { brand: "volkswagen", code: "2.0 TSI (EA888)", spec: "2.0 Petrol", power: "190–320 PS", faults: "Timing chain wear, oil consumption and PCV faults.", rebuildFrom: 3400, image: "/images/engines/volkswagen-ea888.webp", verified: false },
+  { brand: "bmw", code: "N47", spec: "1,598 / 1,995 cc", fuel: "Diesel", title: "BMW N47 Engine Rebuilding And Timing-System Concerns", body: "A new metallic rattle or timing-related running problem needs investigation. The N47 family includes different capacities and outputs, so identify the engine before comparing replacement units.", rebuildFrom: 2000, image: "/images/engines/bmw-n47.webp" },
+  { brand: "bmw", code: "B47", spec: "1,995 cc", fuel: "Diesel", title: "BMW B47 Replacement Engines And Diesel Running Faults", body: "Coolant loss, EGR-related concerns or poor running need an assessment of the actual cause and any applicable manufacturer campaign.", rebuildFrom: 3500, image: "/images/engines/bmw-b47.webp" },
+  { brand: "bmw", code: "N57", spec: "2,993 cc", fuel: "Diesel", title: "BMW N57 Engine Rebuilding And Lubrication Checks", body: "Timing noise, internal knocking or oil-pressure concerns require different diagnostic paths. Serious symptoms should not be treated as a routine service issue.", rebuildFrom: 5000, image: "/images/engines/bmw-n57.webp" },
+  { brand: "mercedes-benz", code: "OM651", spec: "1,796 / 2,143 cc", fuel: "Diesel", title: "Mercedes-Benz OM651 Engine Rebuilding And Repair Assessment", body: "Timing-system noise, injector-related complaints and coolant loss can lead to very different jobs. Confirm the variant and whether the fault is inside the engine.", rebuildFrom: 4000, image: "/images/engines/mercedes-benz-om651.webp" },
+  { brand: "mercedes-benz", code: "OM642", spec: "2,987 cc", fuel: "Diesel", title: "Mercedes-Benz OM642 Replacement Engines And Oil-Leak Diagnosis", body: "An oil leak, intake complaint or turbo-related fault does not automatically mean the V6 needs replacement. Access and collateral damage affect the quotation.", rebuildFrom: 5000, image: "/images/engines/mercedes-benz-om642.webp" },
+  { brand: "mercedes-benz", code: "M271", spec: "1,597 / 1,796 cc", fuel: "Petrol", title: "Mercedes-Benz M271 Engine Rebuilding And Timing Concerns", body: "A specialist can assess timing-drive condition and running faults before recommending a repair, rebuild or replacement. Different versions need different parts and checks.", rebuildFrom: 6000, image: "/images/engines/mercedes-benz-m274.webp" },
+  { brand: "audi", code: "EA888", spec: "1.8 / 2.0 litres", fuel: "Petrol", title: "Audi EA888 Reconditioned Engines And Oil-Use Assessment", body: "Oil consumption and timing-drive concerns depend on generation and diagnosis. Ask which internal work a reconditioned offer includes.", rebuildFrom: 2395, image: "/images/engines/audi-ea888.webp" },
+  { brand: "audi", code: "EA897", spec: "3.0 litres", fuel: "Diesel", title: "Audi EA897 Replacement Engines And V6 Diesel Assessment", body: "Timing-drive, emissions-system and coolant complaints need separate investigation. A complete replacement should not be the automatic answer to an external component fault.", rebuildFrom: 4850, image: "/images/engines/audi-ea897.webp" },
+  { brand: "audi", code: "EA837", spec: "2.8 / 3.0 / 3.2 litres", fuel: "Petrol", title: "Audi EA837 Rebuilt Engines And Cooling Checks", body: "Cooling-system and oil-use complaints require identification of the exact petrol V6 version. Compare component repair with the scope of any proposed rebuild.", rebuildFrom: 4250, image: "/images/engines/audi-ea888.webp" },
+  { brand: "volkswagen", code: "EA189", spec: "1.2 / 1.6 / 2.0 litres", fuel: "Diesel", title: "Volkswagen EA189 Engine Rebuilding And Diesel Faults", body: "EGR, DPF and fuel-system complaints can resemble internal engine trouble. Relevant four-cylinder installations use a timing belt; do not assume the work is a chain repair.", rebuildFrom: 1895, image: "/images/engines/volkswagen-ea189.webp" },
+  { brand: "volkswagen", code: "EA288", spec: "1.4 / 1.6 / 2.0 litres", fuel: "Diesel", title: "Volkswagen EA288 Replacement Engines And Coolant-Loss Checks", body: "The cause of coolant loss, poor running or an emissions warning must be confirmed before choosing an engine. Relevant installations have belt-driven cam timing.", rebuildFrom: 1895, image: "/images/engines/volkswagen-ea288.webp" },
+  { brand: "volkswagen", code: "EA111", spec: "1.0 – 1.6 litres", fuel: "Petrol", title: "Volkswagen EA111 Reconditioned Engines And Version Checks", body: "This broad family includes materially different engines. Timing-drive design and repair needs must be checked by exact code, rather than applying one TSI fault story to all versions.", rebuildFrom: 1295, image: "/images/engines/volkswagen-ea888.webp" },
 ];
 
 export interface PriceRow {
   family: string;
   size: string;
-  fuel: "Diesel" | "Petrol";
+  fuel: string;
   power: string;
-  /** Null means no reliable figure was supplied: the table shows "On Request". */
-  rebuild: number | null;
-  supplyFit: number | null;
-  supplyOnly: number | null;
-  verified: boolean;
+  rebuild: number;
+  supplyFit: number;
+  supplyOnly: number;
 }
 
-/** UI 04 gives rebuild prices only for these brands, so other prices stay null. */
-const rowsFromGuides = (brand: BrandSlug): PriceRow[] =>
-  engineGuides
-    .filter((e) => e.brand === brand)
-    .map((e) => {
-      const [size = "", fuel] = e.spec.split(" ");
-      return {
-        family: e.code,
-        size: `${size} litre`,
-        fuel: fuel === "Petrol" ? "Petrol" : "Diesel",
-        power: e.power,
-        rebuild: e.rebuildFrom,
-        supplyFit: null,
-        supplyOnly: null,
-        verified: e.verified,
-      };
-    });
+/** family, size, fuel, power, rebuild incl. fitting, supply & fit, supply only */
+type Row = [string, string, string, string, number, number, number];
+const toRows = (rows: Row[]): PriceRow[] =>
+  rows.map(([family, size, fuel, power, rebuild, supplyFit, supplyOnly]) => ({ family, size, fuel, power, rebuild, supplyFit, supplyOnly }));
+
+const bmw = toRows([
+  ["M47", "1,951 / 1,995 cc", "Diesel", "By exact derivative", 2000, 2000, 1500],
+  ["M57", "2,497 – 2,993 cc", "Diesel", "By exact derivative", 5000, 5000, 3750],
+  ["N47", "1,598 / 1,995 cc", "Diesel", "95–218 PS, by code", 2000, 2000, 1500],
+  ["N57", "2,993 cc", "Diesel", "By exact derivative", 5000, 5000, 3750],
+  ["B37", "1,496 cc", "Diesel", "By exact derivative", 3000, 3000, 2250],
+  ["B47", "1,995 cc", "Diesel", "By exact derivative", 3500, 3500, 2500],
+  ["B57", "2,993 cc", "Diesel", "By exact derivative", 5000, 5000, 3750],
+  ["M43", "1,596 – 1,895 cc", "Petrol", "By exact derivative", 3000, 3000, 2250],
+  ["M52", "1,991 – 2,793 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["M54", "2,171 – 2,979 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["M62", "3,498 – 4,619 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["N13", "1,598 cc", "Petrol", "By exact derivative", 3000, 3000, 2250],
+  ["N20", "1,997 cc", "Petrol", "By exact derivative", 4000, 4000, 3000],
+  ["N42", "1,796 / 1,995 cc", "Petrol", "By exact derivative", 4000, 4000, 3000],
+  ["N43", "1,599 / 1,995 cc", "Petrol", "By exact derivative", 4000, 4000, 3000],
+  ["N45", "1,596 / 1,997 cc", "Petrol", "By exact derivative", 3000, 3000, 2250],
+  ["N46", "1,796 / 1,995 cc", "Petrol", "By exact derivative", 4000, 4000, 3000],
+  ["N52", "2,497 / 2,996 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["N53", "2,497 / 2,996 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["N54", "2,979 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["N55", "2,979 cc", "Petrol", "By exact derivative", 6000, 6000, 4500],
+  ["N62", "3,600 – 4,799 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["N63", "4,395 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["N73", "5,972 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["N74", "5,972 / 6,592 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["B38", "1,499 cc", "Petrol", "By exact derivative", 3000, 3000, 2250],
+  ["B48", "1,998 cc", "Petrol / PHEV engine", "By exact derivative", 4000, 4000, 3000],
+  ["B58", "2,998 cc", "Petrol / hybrid engine", "By exact derivative", 7000, 7000, 5250],
+  ["S50", "2,990 / 3,201 cc", "Petrol", "By exact derivative", 7000, 7000, 5250],
+  ["S54", "3,246 cc", "Petrol", "By exact derivative", 7000, 7000, 5250],
+  ["S55", "2,979 cc", "Petrol", "By exact derivative", 7000, 7000, 5250],
+  ["S58", "2,993 cc", "Petrol", "By exact derivative", 7500, 7500, 5750],
+  ["S62", "4,941 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["S63", "4,395 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+  ["S65", "3,999 / 4,361 cc", "Petrol", "By exact derivative", 6000, 6000, 4000],
+  ["S68", "4,395 cc", "Petrol / hybrid engine", "By exact derivative", 8000, 8000, 6000],
+  ["S85", "4,999 cc", "Petrol", "By exact derivative", 7000, 7000, 5000],
+]);
+
+const mercedes = toRows([
+  ["OM601", "1,997 – 2,299 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM602", "2,497 – 2,874 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM606", "2,996 cc", "Diesel", "By exact derivative", 7000, 7000, 5500],
+  ["OM611", "2,148 / 2,151 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM612", "2,685 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM613", "3,222 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM640", "1,991 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM642", "2,987 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM646", "2,148 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM647", "2,685 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM648", "3,222 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM651", "1,796 / 2,143 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM654", "1,597 / 1,950 / 1,993 cc", "Diesel", "By exact derivative", 4000, 4000, 2750],
+  ["OM656", "2,925 / 2,989 cc", "Diesel", "By exact derivative", 5000, 5000, 3500],
+  ["OM607", "1,461 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM608", "1,461 cc", "Diesel", "By exact derivative", 4000, 4000, 3000],
+  ["OM622", "1,598 / 1,749 cc", "Diesel", "By exact derivative", 3500, 3500, 2500],
+  ["OM626", "1,598 cc", "Diesel", "By exact derivative", 3500, 3500, 2500],
+  ["M111", "1,799 – 2,295 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M112", "2,398 – 3,724 cc", "Petrol", "By exact derivative", 5000, 5000, 3500],
+  ["M113", "4,266 – 5,439 cc", "Petrol", "By exact derivative", 8000, 8000, 5500],
+  ["M120", "5,987 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M137", "5,786 / 6,258 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M156", "6,208 cc", "Petrol", "By exact derivative", 8000, 8000, 5500],
+  ["M157", "5,461 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M176", "3,982 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M177", "3,982 cc", "Petrol / hybrid engine", "By exact derivative", 9000, 9000, 6500],
+  ["M178", "3,982 cc", "Petrol", "By exact derivative", 8000, 8000, 5500],
+  ["M256", "2,999 cc", "Petrol / mild hybrid engine", "By exact derivative", 6000, 6000, 4500],
+  ["M260", "1,991 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M264", "1,497 / 1,991 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M266", "1,498 – 2,034 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M270", "1,595 / 1,991 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M271", "1,597 / 1,796 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M272", "2,496 – 3,498 cc", "Petrol", "By exact derivative", 5000, 5000, 3500],
+  ["M273", "4,663 / 5,461 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M274", "1,595 / 1,991 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M276", "2,996 / 3,498 cc", "Petrol", "By exact derivative", 5000, 5000, 3500],
+  ["M278", "4,663 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M279", "5,980 cc", "Petrol", "By exact derivative", 9000, 9000, 6500],
+  ["M282", "1,332 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M139", "1,991 cc", "Petrol / hybrid engine", "By exact derivative", 6000, 6000, 4750],
+  ["M133", "1,991 cc", "Petrol", "By exact derivative", 6000, 6000, 4750],
+  ["M152", "5,461 cc", "Petrol", "By exact derivative", 8000, 8000, 5500],
+  ["M254", "1,496 / 1,999 cc", "Petrol / hybrid engine", "By exact derivative", 6000, 6000, 4750],
+]);
+
+/** Audi and Volkswagen share these engine families, so both tabs show the same table. */
+const audiVolkswagen = toRows([
+  ["EA180", "1.7 – 2.5 litres", "Diesel", "By exact derivative", 1995, 2495, 1495],
+  ["Volkswagen 2.5 R5 TDI", "2.5 litres", "Diesel", "By exact derivative", 3495, 4495, 2895],
+  ["EA188", "1.2 – 2.5 litres", "Diesel", "By exact derivative", 2295, 2795, 1795],
+  ["EA189", "1.2 / 1.6 / 2.0 litres", "Diesel", "By exact derivative", 1895, 2495, 1495],
+  ["EA288", "1.4 / 1.6 / 2.0 litres", "Diesel", "By exact derivative", 1895, 2995, 1995],
+  ["EA896", "2.7 / 3.0 litres", "Diesel", "By exact derivative", 3495, 4495, 2995],
+  ["EA897", "3.0 litres", "Diesel", "By exact derivative", 4850, 5495, 3995],
+  ["EA898", "4.0 litres", "Diesel", "By exact derivative", 4850, 8995, 6495],
+  ["EA111", "1.0 – 1.6 litres", "Petrol", "By exact derivative", 1295, 2495, 1495],
+  ["EA113", "1.8 / 2.0 litres", "Petrol", "By exact derivative", 2795, 3495, 2495],
+  ["EA211", "1.0 – 1.6 litres", "Petrol / PHEV engine", "By exact derivative", 1295, 2695, 1695],
+  ["EA888", "1.8 / 2.0 litres", "Petrol", "By exact derivative", 2395, 3495, 2495],
+  ["EA827", "1.3 – 2.0 litres", "Petrol / legacy diesel", "By exact derivative", 1995, 2495, 1495],
+  ["EA824", "4.0 litres", "Petrol", "By exact derivative", 8950, 11995, 9495],
+  ["EA825", "4.0 litres", "Petrol / hybrid engine", "By exact derivative", 8950, 16495, 13495],
+  ["EA837", "2.8 / 3.0 / 3.2 litres", "Petrol", "By exact derivative", 4250, 5495, 3995],
+  ["EA839", "2.9 / 3.0 litres", "Petrol", "By exact derivative", 4250, 6495, 4995],
+  ["EA855", "2.5 litres", "Petrol", "By exact derivative", 7500, 9495, 7495],
+  ["EA390", "2.8 – 3.6 litres", "Petrol", "By exact derivative", 3495, 4495, 2995],
+]);
 
 export const priceRows: Partial<Record<BrandSlug, PriceRow[]>> = {
-  bmw: [
-    { family: "N47", size: "1,951 / 1,995 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 2000, supplyFit: 2000, supplyOnly: 1500, verified: false },
-    { family: "M57", size: "2,497 – 2,993 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 5000, supplyFit: 5000, supplyOnly: 3750, verified: false },
-    { family: "N47", size: "1,598 / 1,995 cc", fuel: "Diesel", power: "95–218 PS, by code", rebuild: 2000, supplyFit: 2000, supplyOnly: 1500, verified: false },
-    { family: "N57", size: "2,993 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 5000, supplyFit: 5000, supplyOnly: 3750, verified: false },
-    { family: "B37", size: "1,496 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 3000, supplyFit: 3000, supplyOnly: 2250, verified: false },
-    { family: "B47", size: "1,995 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 3500, supplyFit: 3500, supplyOnly: 2250, verified: false },
-    { family: "B57", size: "2,993 cc", fuel: "Diesel", power: "By exact derivative", rebuild: 5000, supplyFit: 5000, supplyOnly: 3750, verified: false },
-    { family: "M43", size: "1,596 – 1,895 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 5000, supplyFit: 5000, supplyOnly: 2250, verified: false },
-    { family: "M52", size: "1,991 – 2,793 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: 4500, verified: false },
-    { family: "M54", size: "2,171 – 2,973 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: 4500, verified: false },
-    { family: "M62", size: "3,498 – 4,619 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 7000, supplyFit: 7000, supplyOnly: 5000, verified: false },
-    { family: "N13", size: "1,598 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 3000, supplyFit: 3000, supplyOnly: 2250, verified: false },
-    { family: "N20", size: "1,997 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 4000, supplyFit: 4000, supplyOnly: 3000, verified: false },
-    { family: "N42", size: "1,796 / 1,995 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 4000, supplyFit: 4000, supplyOnly: 3000, verified: false },
-    { family: "N43", size: "1,599 / 1,995 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 4000, supplyFit: 4000, supplyOnly: 3000, verified: false },
-    { family: "N45", size: "1,596 / 1,997 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 3000, supplyFit: 3000, supplyOnly: 3250, verified: false }, // Dearer than the rebuild price in both mockups: check.
-    { family: "N46", size: "1,796 / 1,997 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 4000, supplyFit: 4000, supplyOnly: 2250, verified: false },
-    { family: "N52", size: "2,497 / 2,996 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: null, verified: false }, // Mockups disagree: £3,500 (desktop) vs £4,500 (mobile).
-    { family: "N53", size: "2,997 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: 4500, verified: false },
-    { family: "N54", size: "2,999 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: 4500, verified: false },
-    { family: "N55", size: "2,979 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 6000, supplyFit: 6000, supplyOnly: 4500, verified: false },
-    { family: "N62", size: "3,600 – 4,799 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 7000, supplyFit: 7000, supplyOnly: 5000, verified: false },
-    { family: "N63", size: "4,395 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 7000, supplyFit: 7000, supplyOnly: 5000, verified: false },
-    { family: "N73", size: "5,972 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 7000, supplyFit: 7000, supplyOnly: 5000, verified: false },
-    { family: "N74", size: "5,972 / 6,592 cc", fuel: "Petrol", power: "By exact derivative", rebuild: 7000, supplyFit: 7000, supplyOnly: 5000, verified: false },
-  ],
-  "mercedes-benz": rowsFromGuides("mercedes-benz"),
-  audi: rowsFromGuides("audi"),
-  volkswagen: rowsFromGuides("volkswagen"),
+  bmw,
+  "mercedes-benz": mercedes,
+  audi: audiVolkswagen,
+  volkswagen: audiVolkswagen,
 };
 
-export const formatPrice = (value: number | null) =>
-  value === null ? "On Request" : `£${value.toLocaleString("en-GB")}`;
+/** Engine families for form menus. */
+export const engineFamilies = (brand: string): string[] => (priceRows[brand as BrandSlug] ?? []).map((r) => r.family);
+
+export const formatPrice = (value: number) => `£${value.toLocaleString("en-GB")}`;
