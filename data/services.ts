@@ -92,7 +92,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     id: "rebuild",
     title: "German Engine Rebuilding",
-    benefit: "Retain the unit and inspect the damage",
+    benefit: "Retain The Unit And Inspect The Damage",
     body: "Rebuilding is attractive when the original engine is repairable and there is useful knowledge of its maintenance and failure. You keep the same underlying unit and can obtain a record of inspection, machining and replacement parts. Existing ancillaries can be assessed alongside the original cause of failure.",
     cautionTitle: "Its Limitation",
     caution:
@@ -103,7 +103,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     id: "supply-and-fit",
     title: "German Engine Supply And Fit",
-    benefit: "Replace an unsuitable original unit",
+    benefit: "Replace An Unsuitable Original Unit",
     body: "Supply and fit can make sense where the original core is uneconomic or a suitable replacement is available with a clear specification. It may also provide a practical single-provider arrangement for engine supply and installation.",
     cautionTitle: "A Used Replacement",
     caution:
@@ -114,7 +114,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     id: "supply-only",
     title: "German Engine Supply Only",
-    benefit: "Compare the total installed bill",
+    benefit: "Compare The Total Installed Bill",
     body: "Supply only can be economical if you already have a capable fitter and a good engine offer. Your garage can inspect the arriving unit and manage installation locally. It also lets a trade buyer handle the work within an existing workshop arrangement.",
     cautionTitle: "The Drawback",
     caution:

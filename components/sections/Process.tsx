@@ -1,15 +1,16 @@
+import { Subheading } from "@/components/ui/Subheading";
 import Image from "next/image";
-import { Award, ChevronRight, ClipboardList, FileText, Gauge, Layers, ShieldCheck } from "lucide-react";
+import { ChevronRight, ChevronsRight, FileText, Layers, ShieldCheck } from "lucide-react";
 import { Arrow, Reveal } from "@/components/motion/kit";
 import { guides } from "@/data/guides";
 import { quotationChecklist, rebuildSteps } from "@/data/process";
-import { Eyebrow, IconTile, ReadMore, Tick } from "@/components/ui/bits";
+import { Eyebrow, ReadMore, Tick } from "@/components/ui/bits";
 import { Accent, Heading } from "@/components/ui/Heading";
+import { RosetteIcon } from "@/components/ui/HeroIcons";
 import { EngineIcon } from "@/components/ui/icons";
 import { QuoteLink } from "@/components/ui/QuoteLink";
 import { PlanningHub } from "./PlanningHub";
-
-const serif = { fontFamily: "var(--font-serif)" };
+import { ChecklistTab, ClipboardArt, GaugeArt, ProcessBackdrop, StepGlass } from "./ProcessScene";
 
 const promises = [
   { icon: ShieldCheck, lines: ["Clear Scope", "Of Work"] },
@@ -17,76 +18,98 @@ const promises = [
   { icon: FileText, lines: ["Written Terms", "& Warranty"] },
 ];
 
-const stepIcons = { gauge: Gauge, clipboard: ClipboardList };
+const stepArt = { gauge: GaugeArt, clipboard: ClipboardArt };
 
+/** Quotation checklist and rebuild process (08 - Quotation Checklist…webp, 8.1.png, 8.2.png), then the planning hub. */
 export function Process() {
   return (
     <section aria-label="Checklist, Process And Planning" className="relative isolate overflow-clip bg-[linear-gradient(180deg,#0b0e10,#12171a_30%,#0b0e10)]">
-      {/* UI 08: quotation checklist */}
-      <div id="checklist" className="mx-auto max-w-[1480px] px-5 pt-16 pb-12 sm:px-8 lg:pt-20">
-        <div className="grid items-center gap-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,.9fr)_minmax(0,.72fr)_minmax(0,1.32fr)] xl:gap-0">
-          <div className="relative z-10">
-            <Eyebrow>Service Guidance</Eyebrow>
-            <Heading face="serif" className="xl:w-[115%]">What Should A German Engine Work Quotation <Accent italic>Include?</Accent></Heading>
-            <p className="mt-5 max-w-[21em] text-lg">A clear, written quotation helps you compare options like for like.</p>
-            <ul className="mt-7 grid max-w-[440px] grid-cols-3 divide-x divide-pearl/30 border-t border-yellow/50 pt-5">
-              {promises.map(({ icon: Icon, lines }) => <li key={lines[0]} className="flex flex-col items-center gap-2 px-1 text-center text-sm leading-snug sm:text-base"><Icon aria-hidden="true" size={36} strokeWidth={1.4} className="text-yellow" /><span>{lines[0]}<br />{lines[1]}</span></li>)}
-            </ul>
+      <div id="checklist" className="relative isolate section-y">
+        <ProcessBackdrop id="pb1" />
+        <div className="site-container">
+          <div className="grid gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_580px] xl:gap-0 min-[1380px]:!grid-cols-[minmax(0,1fr)_604px]">
+            <div className="relative isolate xl:min-h-[420px]">
+              <Image src="/images/scenes/workshop-engine-bench-fade.webp" alt="BMW engine on a workshop bench with pistons and a head gasket" width={550} height={460} sizes="(min-width: 640px) 470px, 60vw" className="absolute top-5 -right-4 -z-10 w-[59%] max-[359px]:opacity-50 sm:top-0 sm:right-0 sm:w-[50%] sm:max-w-[430px] xl:top-[134px] xl:-right-9 xl:w-[372px] min-[1380px]:!top-[96px] min-[1380px]:!-right-7 min-[1380px]:!w-[418px] xl:max-w-none" />
+              <Eyebrow>Service Guidance</Eyebrow>
+              <Heading className="max-w-[8em] sm:max-w-[11.500em] xl:text-wrap">What Should A German Engine Work Quotation <Accent>Include?</Accent></Heading>
+              <div className="sm:max-w-[48%] xl:max-w-[372px] xl:[&>div]:mt-3.5"><Subheading>A clear, written quotation helps you compare options like for like and understand the full scope of work, parts and any additional costs.</Subheading></div>
+              <ul className="promise-row relative mt-4 grid grid-cols-3 py-3 max-xl:panel-glass max-xl:[--panel-r:22px] max-xl:[--reach:.6] sm:mt-6 xl:mt-6 xl:w-[336px] xl:pt-4 xl:pb-0">
+                {promises.map(({ icon: Icon, lines }) => <li key={lines[0]} className="flex flex-col items-center gap-1.5 border-pearl/40 px-1 text-center text-sm leading-snug text-white not-first:border-l sm:text-[15px] xl:text-sm"><Icon aria-hidden="true" strokeWidth={1.5} className="size-8 text-yellow sm:size-9" /><span>{lines[0]}<br />{lines[1]}</span></li>)}
+              </ul>
+            </div>
+
+            <Reveal className="gold-corners panel-glass self-start [--panel-r:26px]">
+              <span aria-hidden="true" className="model-glow model-glow-tl" />
+              <span aria-hidden="true" className="model-glow model-glow-br" />
+              <span aria-hidden="true" className="edge-glint edge-glint-top [--gx:38%]" />
+              <span aria-hidden="true" className="edge-glint edge-glint-bottom [--gc:#ffd84a] [--gx:70%]" />
+              <header className="relative flex min-h-[79px] items-center pr-[118px] sm:min-h-[94px] sm:pr-[170px] xl:min-h-[80px]">
+                <div className="flex items-center gap-2.5 py-3 pl-3 sm:gap-4 sm:pl-5">
+                  <span aria-hidden="true" className="service-icon size-11 sm:size-[60px] xl:!size-[52px]"><ClipboardArt className="h-[62%] w-auto" /></span>
+                  <div><h3 className="text-[17px] leading-tight font-extrabold text-white sm:text-[26px]">Quotation Checklist</h3><p className="mt-0.5 text-sm leading-snug sm:whitespace-nowrap">Make sure your quote includes the following:</p></div>
+                </div>
+                <p className="absolute top-0 right-0 isolate flex h-[104px] w-[130px] items-start gap-1.5 pt-2.5 pl-8 text-xs leading-[1.25] text-white sm:h-[124px] sm:w-[206px] xl:h-[106px] xl:!pt-3 sm:gap-2 sm:pt-4 sm:pl-[46px] sm:text-[13px] sm:leading-[1.35]"><ChecklistTab /><RosetteIcon solid star className="mt-0.5 w-[22px] shrink-0 text-yellow sm:w-[34px]" /><span>Use this checklist to compare suppliers</span></p>
+                <span aria-hidden="true" className="absolute bottom-0 left-4 h-px w-[52%] bg-[linear-gradient(90deg,transparent,rgb(232_240_246/.5)_12%,rgb(232_240_246/.3)_80%,transparent)]" />
+              </header>
+              <ul className="check-grid relative grid grid-flow-col grid-cols-2 grid-rows-[repeat(8,auto)] gap-x-3 gap-y-2.5 px-3 pt-5 pb-4 text-sm sm:gap-x-9 sm:gap-y-3 sm:px-6 sm:pt-6 sm:pb-6 xl:grid-cols-[1.16fr_1fr] xl:gap-x-6 xl:gap-y-2 xl:px-5 xl:!pt-4 xl:!pb-4 xl:text-[13px] xl:tracking-[-.01em]">
+                {quotationChecklist.map((c) => <li key={c.title} className="flex gap-2 leading-[1.3] sm:gap-3.5 xl:gap-2.5 xl:leading-[1.3]"><Tick className="mt-0.5 max-sm:!size-[18px]" /><span><strong className="font-semibold text-white">{c.title}</strong><br />{c.note}</span></li>)}
+              </ul>
+            </Reveal>
           </div>
-          <div className="relative xl:-mx-16 xl:h-full xl:min-h-[460px]">
-            <Image src="/images/scenes/workshop-engine-bench-fade.webp" alt="BMW engine on a workshop bench with pistons and a head gasket" width={550} height={460} sizes="(min-width: 1280px) 560px, (min-width: 1024px) 48vw, 92vw" className="mx-auto w-full max-w-[560px] xl:absolute xl:top-1/2 xl:left-[58%] xl:w-[560px] xl:max-w-none xl:-translate-x-1/2 xl:-translate-y-1/2" />
-          </div>
-          <Reveal className="glass glass-dark lit-br overflow-clip lg:max-xl:col-span-2 [--radius:26px]">
-            <header className="flex flex-wrap items-stretch border-b border-pearl/20">
-              <div className="flex min-w-0 flex-1 basis-[300px] items-center gap-4 p-5">
-                <IconTile className="!size-[58px]"><ClipboardList size={32} strokeWidth={1.6} /></IconTile>
-                <div><h3 style={serif} className="text-[27px] leading-tight font-bold text-white">Quotation Checklist</h3><p className="text-[15px]">Make sure your quote includes the following:</p></div>
-              </div>
-              <p className="flex items-center gap-3 rounded-bl-[26px] border-b border-l border-yellow/50 bg-[linear-gradient(200deg,rgb(255_208_0/.14),transparent)] px-5 py-3 text-sm leading-snug max-sm:w-full max-sm:rounded-none max-sm:border-l-0"><Award aria-hidden="true" size={34} strokeWidth={1.6} className="shrink-0 text-yellow" /><span className="sm:max-w-[9em]">Use this checklist to compare suppliers</span></p>
-            </header>
-            <ul className="grid gap-x-8 gap-y-2.5 p-5 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(8,auto)]">
-              {quotationChecklist.map((c) => <li key={c.title} className="flex gap-3.5 text-[15px] leading-snug"><Tick className="mt-0.5" /><span><strong className="font-semibold text-white">{c.title}</strong><br /><span className="text-sm">{c.note}</span></span></li>)}
-            </ul>
-          </Reveal>
         </div>
-        <ReadMore className="mt-8" title="What A Useful Quotation Should Cover" paragraphs={guides.quotation} />
       </div>
 
-      {/* UI 08: rebuild process */}
-      <div id="rebuild-process" className="relative border-t border-yellow/45 py-12 lg:py-14">
-        <div className="mx-auto max-w-[1480px] px-4 sm:px-8">
-          <div className="grid items-center gap-8 xl:grid-cols-[minmax(0,.4fr)_minmax(0,1fr)]">
+      <div id="rebuild-process" className="relative isolate section-y">
+        <span aria-hidden="true" className="gold-rule" />
+        <ProcessBackdrop id="pb2" curve />
+        <div className="site-container">
+          <div className="grid gap-5 sm:gap-7 xl:grid-cols-[322px_minmax(0,1fr)] min-[1380px]:!grid-cols-[336px_minmax(0,1fr)] xl:items-center xl:gap-2">
             <div>
               <Eyebrow>The Rebuild Process</Eyebrow>
-              <Heading face="serif" className="xl:!text-[2.35rem]">How German Engine Rebuilding <Accent italic>Works</Accent> At A Specialist Workshop</Heading>
-              <p className="mt-5 max-w-[40em]">Your engine is inspected, repaired and rebuilt to an agreed specification, then tested and documented.</p>
+              <Heading className="max-w-[17em] xl:text-[1.8rem] xl:text-wrap min-[1380px]:!text-[1.9rem]">How German Engine Rebuilding <Accent>Works</Accent> At A Specialist Workshop</Heading>
+              <div className="xl:text-sm xl:[&>div]:mt-3 xl:[&_p]:leading-[1.5]"><Subheading>A structured, workshop-based process that inspects, repairs and rebuilds your engine to an agreed specification, with testing and documentation at handover.</Subheading></div>
             </div>
-            <ol className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8 xl:gap-2">
+            <ol className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8 xl:gap-0 xl:pr-[17px]">
               {rebuildSteps.map((s, i) => {
-                const Icon = s.icon ? stepIcons[s.icon] : null;
+                const Art = s.icon ? stepArt[s.icon] : null;
                 return (
-                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 8 - i }} className="glass glass-dark lit-bl flex flex-col p-3 pb-4 xl:px-1.5 [--radius:18px]">
-                    <span className="w-fit rounded-lg border border-yellow/70 bg-yellow/10 px-2 font-display text-[15px] font-bold text-yellow italic">0{i + 1}</span>
-                    <span className="my-2 grid h-[74px] place-items-center">
-                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className="max-h-[74px] w-auto max-w-full object-contain" /> : Icon && <Icon aria-hidden="true" size={58} strokeWidth={1.1} className="text-yellow" />}
+                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 8 - i }} className={`process-step gold-corners relative isolate px-3 pt-3 pb-3.5 max-xl:panel-glass max-xl:[--panel-r:20px] max-xl:[--reach:.7] xl:min-h-[222px] xl:!py-2.5 xl:pr-0 xl:pl-[15px] min-[1380px]:!pl-[19px]`}>
+                    <StepGlass index={i} last={rebuildSteps.length - 1} />
+                    {i % 2 === 0 && <span aria-hidden="true" className="model-glow model-glow-tl xl:!hidden" />}
+                    <span aria-hidden="true" className="model-glow model-glow-br xl:!hidden" />
+                    <span className="step-number xl:ml-2.5">0{i + 1}</span>
+                    <span className="mx-auto -mt-3 mb-2 grid max-sm:pl-8 h-[68px] place-items-center sm:mt-0 sm:h-[74px] xl:-mr-3 xl:mt-1 xl:mb-[13px] xl:ml-1 xl:h-[66px]">
+                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className="max-h-full w-auto max-w-[104px] object-contain xl:max-w-[88px]" /> : Art && <Art className="h-[62px] w-auto xl:h-[56px]" />}
                     </span>
-                    <h3 className="text-[15px] leading-tight xs:text-[17px] font-bold text-white xl:text-[14px] 2xl:text-[16px]">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-snug xl:text-[13px]">{s.body}</p>
-                    {i < 7 && <ChevronRight aria-hidden="true" size={24} strokeWidth={3} className="absolute top-[42%] -right-[17px] z-10 hidden text-yellow xl:block" />}
+                    <h3 className="text-base leading-tight font-extrabold text-white xl:ml-0.5 xl:text-[13px] xl:tracking-tight min-[1380px]:!text-[14px]">{s.title}</h3>
+                    <p className="mt-1 text-sm leading-snug xl:mt-1.5 xl:-ml-0.5 xl:text-[12px] xl:leading-[1.4]">{s.body}</p>
+                    {i < rebuildSteps.length - 1 && (
+                      <>
+                        <ChevronRight aria-hidden="true" strokeWidth={3.2} className="absolute top-[47.500%] left-[110%] z-10 size-[18px] -translate-1/2 text-yellow drop-shadow-[0_0_5px_rgb(255_190_0/.7)] max-xl:hidden" />
+                        <span aria-hidden="true" className={`step-link absolute top-1/2 -right-[21px] z-10 size-[30px] -translate-y-1/2 place-items-center xl:hidden ${i % 2 === 0 ? "grid" : i === 3 ? "hidden" : "hidden md:grid"}`}><ChevronsRight size={17} strokeWidth={2.4} /></span>
+                      </>
+                    )}
                   </Reveal>
                 );
               })}
             </ol>
           </div>
-          <div className="mt-8 grid items-center gap-5 xl:grid-cols-[minmax(0,1fr)_auto]">
-            <Reveal className="glass glass-dark lit-bl grid gap-5 p-5 lg:grid-cols-[auto_1fr_1fr] lg:items-center">
-              <p className="flex items-center gap-4 font-serif text-[23px] font-semibold text-yellow italic lg:border-r lg:border-pearl/40 lg:pr-7"><EngineIcon className="size-11" strokeWidth={1.4} />Keep In Mind</p>
-              <p className="flex gap-3.5 text-[15px] lg:border-r lg:border-pearl/30 lg:pr-4"><Tick /><span><strong className="block text-white">Core rebuilding and associated vehicle repairs are separate.</strong>Work on turbos, cooling, clutch or emission components is quoted separately.</span></p>
-              <p className="flex gap-3.5 text-[15px]"><Tick /><span><strong className="block text-white">You receive clear documentation.</strong>Work carried out, parts used, test results and warranty terms.</span></p>
+
+          <div className="mt-4 grid items-center gap-4 sm:mt-6 xl:mt-3.5 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-5">
+            <Reveal className="gold-corners panel-glass grid gap-3 px-4 py-3.5 [--panel-r:22px] [--reach:.6] sm:px-6 lg:grid-cols-[auto_1.150fr_1fr] lg:items-center lg:gap-5 xl:grid-cols-[auto_1.4fr_1fr] xl:gap-4 xl:!px-5 xl:!py-2.5 xl:[&_p]:!leading-[1.38] xl:[&_strong]:!text-sm">
+              <span aria-hidden="true" className="model-glow model-glow-br lg:!hidden" />
+              <span aria-hidden="true" className="edge-glint edge-glint-top [--gc:#ffd84a] [--gx:46%]" />
+              <span aria-hidden="true" className="edge-glint edge-glint-bottom [--gc:#ffd84a] [--gx:20%]" />
+              <p className="flex items-center gap-3 font-display text-xl font-bold whitespace-nowrap text-yellow italic xl:text-lg lg:border-r lg:border-pearl/50 lg:py-2 lg:pr-5"><EngineIcon className="size-10" strokeWidth={1.4} />Keep In Mind</p>
+              <p className="flex gap-3 text-sm leading-[1.45] xl:text-[13px] lg:border-r lg:border-pearl/50 lg:pr-4"><Tick /><span><strong className="block text-[15px] text-white">Core rebuilding and associated vehicle repairs are separate.</strong>The rebuild covers the engine itself. Additional work, such as turbos, cooling, clutch or emission components, is quoted separately if needed.</span></p>
+              <p className="flex gap-3 text-sm leading-[1.45] xl:text-[13px]"><Tick /><span><strong className="block text-[15px] text-white">You receive clear documentation.</strong>This includes the work carried out, parts used, test results and the warranty terms.</span></p>
             </Reveal>
-            <QuoteLink className="btn btn-yellow !min-h-16 text-lg lg:px-8">Request A Detailed Quotation <Arrow /></QuoteLink>
+            <QuoteLink className="btn btn-yellow btn-gold !min-h-[60px] text-base sm:text-lg xl:px-5 xl:text-base">Request A Detailed Quotation <Arrow /></QuoteLink>
           </div>
-          <ReadMore className="mt-6" title="The Rebuilding Process In Full" paragraphs={guides.process} />
+          <div className="mt-4 grid items-start gap-3 sm:mt-5 lg:grid-cols-2 xl:mt-3 xl:gap-4 xl:[&_summary]:!min-h-11 xl:[&_summary]:!py-1.5 xl:[&_summary>span]:!text-base">
+            <ReadMore title="What A Useful Quotation Should Cover" paragraphs={guides.quotation} />
+            <ReadMore title="The Rebuilding Process In Full" paragraphs={guides.process} />
+          </div>
         </div>
       </div>
       <PlanningHub />

@@ -1,26 +1,26 @@
 /** Copy transcribed from UI 08 and UI 09 (desktop versions, as embedded in the handover PDF). */
 export const quotationChecklist: { title: string; note: string }[] = [
-  { title: "Exact engine identity", note: "(engine code and application)" },
-  { title: "Engine condition", note: "(used or reconditioned)" },
-  { title: "Estimate versus agreed package", note: "(what’s included)" },
-  { title: "Inspection and replacement scope", note: "(what will be checked and replaced)" },
-  { title: "Parts grade", note: "(e.g. OEM-standard)" },
-  { title: "Machining work", note: "(e.g. reboring, skimming, reconditioning)" },
-  { title: "Approval for additional damage", note: "and any extra cost" },
-  { title: "Diagnostic charges", note: "(if applicable)" },
-  { title: "Fluids and seals", note: "(what’s included)" },
-  { title: "Delivery arrangements", note: "and lead time" },
-  { title: "Exchange or core deposits", note: "(if required)" },
-  { title: "Payment stages", note: "(e.g. deposit, balance)" },
+  { title: "Exact Engine Identity", note: "(engine code and application)" },
+  { title: "Engine Condition", note: "(used or reconditioned)" },
+  { title: "Estimate Versus Agreed Package", note: "(what’s included)" },
+  { title: "Inspection And Replacement Scope", note: "(what will be checked and replaced)" },
+  { title: "Parts Grade", note: "(e.g. OEM-standard)" },
+  { title: "Machining Work", note: "(e.g. reboring, skimming, reconditioning)" },
+  { title: "Approval For Additional Damage", note: "and any extra cost" },
+  { title: "Diagnostic Charges", note: "(if applicable)" },
+  { title: "Fluids And Seals", note: "(what’s included)" },
+  { title: "Delivery Arrangements", note: "and lead time" },
+  { title: "Exchange Or Core Deposits", note: "(if required)" },
+  { title: "Payment Stages", note: "(e.g. deposit, balance)" },
   { title: "Scheduling", note: "(estimated start and completion)" },
-  { title: "Warranty and provider", note: "(duration and terms)" },
-  { title: "Complaint contact", note: "(who to contact if there’s an issue)" },
+  { title: "Warranty And Provider", note: "(duration and terms)" },
+  { title: "Complaint Contact", note: "(who to contact if there’s an issue)" },
 ];
 
 export interface ProcessStep {
   title: string;
   body: string;
-  /** Null uses the line icon named in `icon`. */
+  /** Null uses the drawing named in `icon`. */
   image: string | null;
   icon?: "gauge" | "clipboard";
 }

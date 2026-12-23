@@ -45,10 +45,10 @@ export default async function VehiclePage({ params }: Props) {
   };
 
   return (
-    <div className="relative isolate -mt-20 overflow-clip bg-[linear-gradient(180deg,#14181b,#0a0d0f)] pt-28 pb-20">
+    <div className="relative isolate -mt-20 overflow-clip bg-[linear-gradient(180deg,#14181b,#0a0d0f)] section-y-first">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <Sweep className="top-0 right-0 h-64 w-[60%]" />
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+      <div className="site-container">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 text-sm">
             {crumbs.map((c, i) => (
@@ -63,7 +63,7 @@ export default async function VehiclePage({ params }: Props) {
         <div className="mt-4 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <BrandLogo brand={brand.slug} className={`mb-5 text-pearl ${brand.slug === "audi" ? "w-28" : "size-16"}`} />
-            <Heading as="h1" className="!text-[clamp(2.1rem,1.3rem+3.2vw,3.7rem)]">{vehicle.name} <Accent italic>Replacement Engines</Accent></Heading>
+            <Heading as="h1" className="!text-[clamp(2.1rem,1.3rem+3.2vw,3.7rem)]">{vehicle.name} <Accent>Replacement Engines</Accent></Heading>
             <p className="mt-5 max-w-[36em] text-lg">{vehicle.description}</p>
             <SiteLink href={quoteHref({ make: brand.slug, model: vehicle.slug })} className="btn btn-yellow mt-7 text-lg max-sm:w-full">Request A Quote <Arrow /></SiteLink>
           </div>
@@ -76,7 +76,7 @@ export default async function VehiclePage({ params }: Props) {
         </div>
 
         <div className="mt-16">
-          <Heading>Other {brand.name} <Accent italic>Models</Accent></Heading>
+          <Heading>Other {brand.name} <Accent>Models</Accent></Heading>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((v, i) => (
               <Reveal as="li" order={i % 3} key={v.slug}>

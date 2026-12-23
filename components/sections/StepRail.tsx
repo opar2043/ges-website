@@ -1,25 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, Car, CircleCheck, Truck } from "lucide-react";
+import { Calculator, CircleCheck, Truck } from "lucide-react";
+import { CarIcon } from "@/components/ui/HeroIcons";
 
 const steps = [
-  { href: "#compatibility", icon: Car, label: "Check Compatibility" },
-  { href: "#logistics", icon: Truck, label: "Plan Collection & Fitting" },
-  { href: "#calculator", icon: Calculator, label: "Estimate Cost" },
-  { href: "#get-quote", icon: CircleCheck, label: "Review & Proceed" },
+  { href: "#compatibility", icon: <CarIcon solid className="w-[62%]" />, label: "Check Compatibility" },
+  { href: "#logistics", icon: <Truck size={20} strokeWidth={1.7} />, label: "Plan Collection &\u00a0Fitting" },
+  { href: "#calculator", icon: <Calculator size={20} strokeWidth={1.7} />, label: "Estimate Cost" },
+  { href: "#get-quote", icon: <CircleCheck size={21} strokeWidth={1.7} />, label: "Review &\u00a0Proceed" },
 ];
 
+/** Steps 1 to 4: a row on phones and tablets, a rail beside the cards on wide screens. */
 export function StepRail() {
   const [current, setCurrent] = useState(0);
   return (
-    <nav aria-label="Planning steps">
-      <ol className="relative grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-1 xl:gap-6">
-        {steps.map(({ href, icon: Icon, label }, i) => (
-          <li key={href} className={i < 3 ? "relative xl:after:absolute xl:after:top-full xl:after:left-[37px] xl:after:h-6 xl:after:w-0.5 xl:after:bg-pearl/40" : ""}>
-            <a href={href} aria-current={current === i ? "step" : undefined} onClick={() => setCurrent(i)} className={`flex h-full min-h-[76px] items-center gap-3 rounded-[20px] border p-3 text-sm leading-tight max-sm:gap-2 max-sm:p-2 max-xs:text-[12.5px] xl:min-h-[112px] xl:flex-wrap xl:content-start xl:gap-x-3 xl:gap-y-2 ${current === i ? "border-yellow/80 bg-[linear-gradient(150deg,rgb(255_208_0/.28),rgb(255_208_0/.06))] text-white" : "border-transparent hover:bg-pearl/8"}`}>
-              <span className={`grid size-10 xs:size-[46px] shrink-0 place-items-center rounded-full border ${current === i ? "border-yellow bg-yellow text-charcoal" : "border-pearl/50 bg-charcoal"}`}><Icon aria-hidden="true" size={23} /></span>
-              <span className="xl:contents"><span className={`block font-display text-2xl font-extrabold ${current === i ? "text-yellow" : ""}`}>{i + 1}</span><span className="xl:w-full">{label}</span></span>
+    <nav aria-label="Planning Steps" className="xl:h-full">
+      <ol className="grid grid-cols-4 gap-1 max-[359px]:grid-cols-2 sm:gap-3 xl:flex xl:flex-col xl:gap-4">
+        {steps.map(({ href, icon, label }, i) => (
+          <li key={href} className="plan-step">
+            <a href={href} aria-current={current === i ? "step" : undefined} onClick={() => setCurrent(i)} className="plan-step-link">
+              <span className="flex items-center gap-2">
+                <span aria-hidden="true" className="plan-step-icon">{icon}</span>
+                <span className="plan-step-number">{i + 1}</span>
+              </span>
+              <span className="mt-1.5 block text-[11.500px] leading-[1.3] tracking-tight text-white sm:pl-[52px] sm:text-sm sm:tracking-normal xl:pl-[27px] xl:text-[12px] xl:tracking-[-.025em]">{label}</span>
             </a>
           </li>
         ))}

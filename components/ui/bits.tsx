@@ -11,12 +11,13 @@ export function Pill({ icon, children }: { icon: ReactNode; children: ReactNode 
   );
 }
 
-export function Eyebrow({ children, slash }: { children: ReactNode; slash?: boolean }) {
+/** `split` draws the line after the text in yellow and red. */
+export function Eyebrow({ children, slash, split }: { children: ReactNode; slash?: boolean; split?: boolean }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-pearl sm:text-sm">
+    <p className={`mb-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-pearl sm:text-sm ${split ? "whitespace-nowrap max-sm:!text-[11px] max-sm:!tracking-[.17em]" : ""}`}>
       {slash && <span aria-hidden="true" className="h-5 w-2.5 -skew-x-[18deg] bg-yellow" />}
       {children}
-      {!slash && <span aria-hidden="true" className="h-0.5 w-12 bg-yellow" />}
+      {!slash && <span aria-hidden="true" className={`h-0.5 shrink-0 ${split ? "w-14 bg-[linear-gradient(90deg,var(--color-yellow)_52%,var(--color-red)_52%)]" : "w-12 bg-yellow"}`} />}
     </p>
   );
 }
@@ -41,7 +42,7 @@ export function TrustRow({ items, className = "" }: { items: { icon: LucideIcon;
   return (
     <ul className={`grid grid-cols-3 gap-x-2 gap-y-4 divide-pearl/30 sm:flex sm:flex-wrap sm:gap-x-0 sm:divide-x ${className}`}>
       {items.map(({ icon: Icon, lines }) => (
-        <li key={lines[0]} className="flex flex-col gap-2 text-[13px] leading-snug sm:flex-row sm:items-center sm:gap-3 sm:pr-6 sm:text-[15px] sm:[&:not(:first-child)]:pl-6">
+        <li key={lines[0]} className="flex flex-col gap-2 leading-snug sm:flex-row sm:items-center sm:gap-3 sm:pr-6 lg:max-xl:gap-2 lg:max-xl:pr-3 lg:max-xl:text-sm sm:[&:not(:first-child)]:pl-6 lg:max-xl:[&:not(:first-child)]:pl-3">
           <Icon aria-hidden="true" className="size-9 shrink-0 text-yellow" strokeWidth={1.5} />
           <span>{lines[0]}<br />{lines[1]}</span>
         </li>
@@ -56,8 +57,8 @@ export function Sweep({ className = "" }: { className?: string }) {
     <svg aria-hidden="true" viewBox="0 0 600 220" preserveAspectRatio="none" className={`pointer-events-none absolute -z-10 ${className}`}>
       <defs>
         <linearGradient id="sweep-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e8ebee" stopOpacity=".16" /><stop offset="1" stopColor="#e8ebee" stopOpacity="0" /></linearGradient>
-        <linearGradient id="sweep-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#ffd000" stopOpacity="0" /><stop offset=".55" stopColor="#ffd000" /><stop offset="1" stopColor="#ffd000" stopOpacity=".15" /></linearGradient>
-        <radialGradient id="sweep-glow" cx="1" cy="0" r=".62"><stop offset="0" stopColor="#ffd000" stopOpacity=".34" /><stop offset="1" stopColor="#ffd000" stopOpacity="0" /></radialGradient>
+        <linearGradient id="sweep-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fcd200" stopOpacity="0" /><stop offset=".55" stopColor="#fcd200" /><stop offset="1" stopColor="#fcd200" stopOpacity=".15" /></linearGradient>
+        <radialGradient id="sweep-glow" cx="1" cy="0" r=".62"><stop offset="0" stopColor="#fcd200" stopOpacity=".34" /><stop offset="1" stopColor="#fcd200" stopOpacity="0" /></radialGradient>
       </defs>
       <path d="M0 0C180 90 420 70 600 200V0z" fill="url(#sweep-fill)" />
       <path d="M260 0C380 40 520 90 600 170V0z" fill="url(#sweep-glow)" />
@@ -78,7 +79,7 @@ export function ReadMore({ title, paragraphs, className = "" }: { title: string;
         <span className="flex-1 font-display text-base leading-snug font-bold sm:text-lg">{title}</span>
         <ChevronDown aria-hidden="true" size={24} className="shrink-0 text-yellow group-open:rotate-180" />
       </summary>
-      <div className="gap-10 border-t border-pearl/20 px-4 pt-4 pb-2 text-[15px] sm:px-5 lg:columns-2">
+      <div className="gap-10 border-t border-pearl/20 px-4 pt-4 pb-2 sm:px-5 lg:columns-2">
         {paragraphs.map((p) => <p key={p.slice(0, 40)} className="mb-4 break-inside-avoid">{p}</p>)}
       </div>
     </details>

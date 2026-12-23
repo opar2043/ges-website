@@ -45,20 +45,20 @@ export function Navbar() {
   const closeDrawer = () => setDrawerOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 px-2 sm:px-4 lg:px-10">
-      <nav ref={nav} aria-label="Main" className="glass glass-bar mx-auto flex max-w-[1440px] items-center gap-2 !rounded-t-none px-3 py-2.5 [--radius:26px] sm:gap-3 sm:px-6 lg:py-3 xl:px-7">
+    <header className="sticky top-0 z-50 px-2 sm:px-8">
+      <nav ref={nav} aria-label="Main" className="glass glass-bar mx-auto flex max-w-[1280px] items-center gap-2 !rounded-t-none px-3 py-2.5 [--radius:26px] sm:gap-3 sm:px-6 lg:py-3 xl:px-7">
         <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg sm:gap-3">
           <Image src="/images/brands/ges-logo.webp" alt="" width={232} height={220} sizes="56px" className="h-8 w-auto xs:h-10 sm:h-12 lg:h-[54px]" />
           <span className="font-display text-[13px] leading-[1.2] font-bold whitespace-nowrap text-white max-[359px]:w-min max-[359px]:whitespace-normal xs:text-[15px] sm:text-lg">German Engine<span className="max-sm:sr-only"> <br />Specialists</span></span>
         </Link>
         <span aria-hidden="true" className="mx-2 hidden h-11 w-px bg-pearl/45 xl:block" />
 
-        <ul className="hidden flex-1 items-center justify-between font-display text-sm whitespace-nowrap 2xl:text-[15px] font-semibold text-white xl:flex">
+        <ul className="hidden flex-1 items-center justify-between text-[13px] whitespace-nowrap font-semibold text-white xl:flex">
           {activeBrands.map((brand) => {
             const expanded = open === brand.slug;
             return (
               <li key={brand.slug} className="relative" onMouseLeave={() => setOpen((o) => (o === brand.slug ? null : o))}>
-                <button type="button" aria-expanded={expanded} aria-controls={`menu-${brand.slug}`} onClick={() => setOpen(expanded ? null : brand.slug)} onMouseEnter={() => setOpen(brand.slug)} className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 2xl:px-2.5 hover:text-yellow">
+                <button type="button" aria-expanded={expanded} aria-controls={`menu-${brand.slug}`} onClick={() => setOpen(expanded ? null : brand.slug)} onMouseEnter={() => setOpen(brand.slug)} className="flex min-h-11 items-center gap-1 rounded-xl px-1.5 hover:text-yellow">
                   {brand.name}<Chevron up={expanded} />
                 </button>
                 <Panel show={expanded} id={`menu-${brand.slug}`} hidden={!expanded} className="absolute top-full left-0 pt-3">
@@ -72,7 +72,7 @@ export function Navbar() {
             );
           })}
           {links.map((l) => (
-            <li key={l.id}><SiteLink href={l.href} aria-current={active === l.id ? "location" : undefined} className={active === l.id ? "btn btn-pearl !min-h-11 !rounded-xl !px-3.5 !py-1" : "flex min-h-11 items-center rounded-xl px-1.5 2xl:px-2.5 hover:text-yellow"}>{l.label}</SiteLink></li>
+            <li key={l.id}><SiteLink href={l.href} aria-current={active === l.id ? "location" : undefined} className={active === l.id ? "btn btn-pearl !min-h-11 !rounded-xl !px-3.5 !py-1" : "flex min-h-11 items-center rounded-xl px-1.5 hover:text-yellow"}>{l.label}</SiteLink></li>
           ))}
         </ul>
 
@@ -88,7 +88,7 @@ export function Navbar() {
           <p className="font-display text-lg font-bold text-white">Menu</p>
           <Button type="button" aria-label="Close menu" onClick={closeDrawer} className="btn btn-dark icon-btn"><X aria-hidden="true" size={22} /></Button>
         </div>
-        <ul className="mt-5 grid gap-2.5 font-display font-semibold text-white">
+        <ul className="mt-5 grid gap-2.5 text-[15px] font-semibold text-white">
           {activeBrands.map((brand) => (
             <li key={brand.slug} className="glass-row rounded-2xl">
               <details className="group" name="drawer-brand">
