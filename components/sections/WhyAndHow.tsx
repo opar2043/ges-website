@@ -79,7 +79,7 @@ export function WhyAndHow() {
             {steps.map(({ icon: Icon, title, body }, i) => {
               const pearl = i % 2 === 1;
               return (
-                <Reveal as="li" order={i} key={title} style={{ zIndex: 4 - i }} className={`${pearl ? "frost on-pearl" : "smoke glow-tl glow-br"} p-4 sm:p-5 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:px-6 lg:pt-5 lg:pb-6`}>
+                <Reveal as="li" order={i} key={title} style={{ zIndex: 4 - i }} className={`${pearl ? "frost on-pearl glow-br" : "smoke glow-tl glow-br"} p-4 sm:p-5 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:px-6 lg:pt-5 lg:pb-6`}>
                   <div className="flex items-center gap-3 lg:gap-4">
                     <Icon aria-hidden="true" strokeWidth={1.8} className={`size-10 shrink-0 text-yellow lg:size-14 ${pearl ? "on-frost" : ""}`} />
                     <p className={`font-display text-3xl leading-none font-extrabold lg:text-[2.6rem] ${pearl ? "" : "text-white"}`}>0{i + 1}</p>
@@ -95,7 +95,7 @@ export function WhyAndHow() {
               );
             })}
           </ol>
-          <Reveal as="p" className="frost mx-auto mt-6 flex max-w-[1040px] items-center gap-3 px-4 py-3 font-medium sm:justify-center sm:gap-4 sm:px-6 lg:mt-8 lg:py-4 lg:text-lg">
+          <Reveal as="p" className="frost frost-warm mx-auto mt-6 flex max-w-[1040px] items-center gap-3 px-4 py-3 font-medium sm:justify-center sm:gap-4 sm:px-6 lg:mt-8 lg:py-4 lg:text-lg">
             <Info aria-hidden="true" className="on-frost size-8 shrink-0 text-yellow lg:size-9" strokeWidth={2.2} />
             If the vehicle is non-running, include its location and access details so the supplier can discuss collection.
           </Reveal>

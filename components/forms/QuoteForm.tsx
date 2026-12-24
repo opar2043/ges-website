@@ -101,8 +101,8 @@ export function QuoteForm() {
   const details = status !== "idle";
 
   return (
-    <div className="hero-glass p-3 sm:p-5 lg:px-8 lg:pt-3 lg:pb-6">
-      <div role="tablist" aria-label="Choose how to find your vehicle" onKeyDown={onTabKey} className="grid grid-cols-2 gap-1 border-b border-pearl/35 lg:grid-cols-[minmax(0,18rem)_minmax(0,18.5rem)]">
+    <div className="hero-glass p-3.5 max-[359px]:p-3 sm:p-5 lg:px-8 lg:pt-3 lg:pb-6">
+      <div role="tablist" aria-label="Choose how to find your vehicle" onKeyDown={onTabKey} className="grid grid-cols-2 gap-1 border-pearl/35 max-lg:rounded-[18px] max-lg:border max-lg:border-pearl/25 lg:border-b lg:grid-cols-[minmax(0,18rem)_minmax(0,18.5rem)]">
         {tabs.map(({ id, label }) => (
           <Button
             key={id}
@@ -120,16 +120,16 @@ export function QuoteForm() {
         ))}
       </div>
 
-      <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-2.5 sm:mt-3.5">
-        <div className={`grid gap-2.5 sm:gap-3.5 lg:gap-x-6 ${details ? "" : tab === "registration" ? "lg:grid-cols-[1.54fr_1fr]" : "lg:grid-cols-[2.2fr_1fr]"}`}>
+      <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-2 sm:mt-3.5">
+        <div className={`grid gap-2 sm:gap-3.5 lg:gap-x-6 ${details ? "" : tab === "registration" ? "lg:grid-cols-[1.54fr_1fr]" : "lg:grid-cols-[2.2fr_1fr]"}`}>
           <Panel still show={tab === "registration"} role="tabpanel" id="quote-panel-registration" aria-labelledby="quote-tab-registration" hidden={tab !== "registration"} className="relative">
-            <span aria-hidden="true" className="absolute top-0 left-0 z-10 grid h-[52px] w-[60px] place-items-center rounded-l-[18px] bg-[#001a72] sm:h-[66px] sm:w-[68px] pt-1 text-center text-sm font-bold text-white">
+            <span aria-hidden="true" className="absolute top-0 left-0 z-10 grid h-12 w-[60px] place-items-center rounded-l-[18px] bg-[#001a72] sm:h-[66px] sm:w-[68px] pt-1 text-center text-sm font-bold text-white">
               <svg viewBox="0 0 40 40" className="size-6 sm:size-8" fill="#fcd200">
                 {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={(20 + 15 * Math.sin((i * Math.PI) / 6)).toFixed(2)} cy={(20 - 15 * Math.cos((i * Math.PI) / 6)).toFixed(2)} r="1.7" />)}
               </svg>
               <span className="-mt-1">GB</span>
             </span>
-            <TextField label="Vehicle registration" hideLabel error={errors.registration} value={values.registration} onChange={(e) => set("registration", e.target.value)} placeholder="Enter your vehicle registration" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={9} className="hero-field !min-h-[52px] !pl-[70px] !pr-2 !text-base placeholder:text-[15px] max-[359px]:placeholder:!text-[13px] sm:placeholder:text-xl uppercase placeholder:normal-case sm:!min-h-[66px] sm:!pl-[90px] sm:!text-xl" />
+            <TextField label="Vehicle registration" hideLabel error={errors.registration} value={values.registration} onChange={(e) => set("registration", e.target.value)} placeholder="Enter your vehicle registration" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={9} className="hero-field !min-h-12 !pl-[70px] !pr-2 !text-base placeholder:text-[15px] max-[359px]:placeholder:!text-[12.5px] sm:placeholder:text-xl uppercase placeholder:normal-case sm:!min-h-[66px] sm:!pl-[90px] sm:!text-xl" />
           </Panel>
           <Panel show={tab === "manual"} role="tabpanel" id="quote-panel-manual" aria-labelledby="quote-tab-manual" hidden={tab !== "manual"}>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -139,7 +139,7 @@ export function QuoteForm() {
               <TextField label="Engine Code (Optional)" labelClass="text-white whitespace-nowrap max-xs:text-[13px]" value={values.engine} onChange={(e) => set("engine", e.target.value)} placeholder="e.g. N47" maxLength={40} />
             </div>
           </Panel>
-          {!details && <Button type="submit" className={`btn btn-yellow hero-yellow !min-h-[52px] !gap-3 !px-2 text-base whitespace-nowrap sm:!min-h-[66px] sm:text-xl ${tab === "manual" ? "lg:self-end" : "self-start"}`}>
+          {!details && <Button type="submit" className={`btn btn-yellow hero-yellow !min-h-12 !gap-3 !px-2 text-base whitespace-nowrap sm:!min-h-[66px] sm:text-xl ${tab === "manual" ? "lg:self-end" : "self-start"}`}>
             Request free engine quotes <Arrow />
           </Button>}
         </div>

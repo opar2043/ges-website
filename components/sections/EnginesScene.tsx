@@ -12,7 +12,7 @@ export function EnginesBackdrop() {
         <rect x="620" width="330" height="200" fill="url(#eb-glow)" />
         <path d="M698 0C760 30 830 72 884 118" fill="none" stroke="url(#eb-line)" strokeWidth="2.6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <svg aria-hidden="true" viewBox="0 0 1536 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 w-full opacity-70 lg:h-[140px]">
+      <svg aria-hidden="true" viewBox="0 0 1536 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[140px] w-full opacity-70 max-lg:hidden">
         <path d="M0 50C90 100 190 128 290 140H0zM1536 20C1420 90 1240 128 1060 140H1536z" fill="#20272c" />
         <path d="M0 50C90 100 190 128 290 140M1536 20C1420 90 1240 128 1060 140" fill="none" stroke="#fff" strokeOpacity=".4" vectorEffect="non-scaling-stroke" />
       </svg>

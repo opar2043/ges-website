@@ -5,8 +5,8 @@ const slat = (x: number, top: number, bottom: number, w: number) => {
 };
 const rightSlats = Array.from({ length: 9 }, (_, i) => slat(1394 + i * 25, 320, 616, 11)).join("");
 
-// Lower on phones, clear of the text.
-const strip = "max-lg:[transform:translateY(110px)]";
+// Phones and tablets have their own strip beside the engine (`hero-strip`).
+const strip = "max-lg:hidden";
 
 export function HeroBackdrop() {
   return (
@@ -31,7 +31,7 @@ export function HeroBackdrop() {
       <g id="hb-slats"><path d="M1536 300L1370 616H1536z" fill="#252526" /><path d={rightSlats} fill="#0c0c0d" fillOpacity=".7" /></g>
       {/* The same slats mirrored on the left, set back so they stay beside the text. */}
       <g className="lg:max-xl:[transform:translateX(-45px)]"><use href="#hb-slats" transform="matrix(-1 0 0 1 1506 0)" /></g>
-      <path d="M800 330 709 502M1372 415 1328 498" stroke="url(#hb-line)" strokeWidth="1.6" />
+      <path className="max-lg:hidden" d="M800 330 709 502M1372 415 1328 498" stroke="url(#hb-line)" strokeWidth="1.6" />
       <rect y="616" width="1536" height="248" fill="url(#hb-floor)" />
       <ellipse cx="20" cy="648" rx="330" ry="46" fill="url(#hb-white)" opacity=".75" />
       <ellipse cx="1500" cy="652" rx="250" ry="34" fill="url(#hb-white)" opacity=".45" />
@@ -51,7 +51,7 @@ export function HeroBackdrop() {
 export function Platform() {
   const ring = "M283 64.1A303 26 0 1 1 478 62.9";
   return (
-    <svg aria-hidden="true" viewBox="0 0 720 172" className="absolute bottom-[-2.7%] left-0 w-[92.3%] overflow-visible">
+    <svg aria-hidden="true" viewBox="0 0 720 172" className="absolute bottom-[-2.7%] left-0 w-[92.3%] overflow-visible max-lg:hidden">
       <defs>
         <linearGradient id="pf-side" x2="1" y2="0"><stop stopColor="#0c0c0d" /><stop offset=".1" stopColor="#4d4d50" /><stop offset=".24" stopColor="#1a1a1b" /><stop offset=".55" stopColor="#101011" /><stop offset=".8" stopColor="#2c2c2e" /><stop offset=".93" stopColor="#5b5b5e" /><stop offset="1" stopColor="#0c0c0d" /></linearGradient>
         <linearGradient id="pf-top" x2="1" y2="0"><stop stopColor="#414144" /><stop offset=".5" stopColor="#1b1b1c" /><stop offset="1" stopColor="#4a4a4d" /></linearGradient>

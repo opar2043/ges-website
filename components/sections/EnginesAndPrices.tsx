@@ -50,7 +50,7 @@ export function EnginesAndPrices() {
 
       <div id="price-guide" className="relative isolate section-y">
         <PricesBackdrop />
-        <Image src="/images/scenes/bmw-engine-prices-fade.webp" alt="" width={537} height={438} sizes="(min-width: 1024px) 280px, 120px" className="scene-right absolute top-0 -z-10 w-[112px] opacity-90 sm:w-32 xl:w-[280px] xl:opacity-100" />
+        <Image src="/images/scenes/bmw-engine-prices-fade.webp" alt="" width={537} height={438} sizes="(min-width: 1024px) 280px, 120px" className="scene-right absolute top-0 -z-10 w-[112px] opacity-90 max-lg:[mask-image:linear-gradient(transparent,#000_45%)] sm:w-32 xl:w-[280px] xl:opacity-100" />
         <div className="site-container">
           <Heading align="center" className="mx-auto max-w-[24em]">German Engine Rebuilding, Supply And Fit And <Accent>Supply-Only Prices</Accent></Heading>
           <Subheading center>Compare supplier-confirmed starting prices for rebuilding your existing engine, supply and fitting, or supply only. Family names cover different capacities and installations; your quote identifies the exact application and replacement condition.</Subheading>

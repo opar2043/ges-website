@@ -35,14 +35,14 @@ export function ValueComparison() {
       <ValueBackdrop />
       <Image src="/images/scenes/bmw-engine-compare-corner.webp" alt="" width={451} height={218} sizes="(min-width: 1280px) 340px, 240px" className="scene-right absolute top-0 -z-10 w-[60%] max-w-[240px] opacity-30 sm:opacity-60 lg:opacity-100 xl:max-w-[285px]" />
       <div className="site-container grid gap-4 sm:gap-5 xl:grid-cols-[230px_minmax(0,1fr)] xl:gap-x-4">
-        <aside aria-label="German Engine Options" className="relative isolate text-charcoal max-xl:order-2 max-xl:grid max-xl:grid-cols-[31%_minmax(0,1fr)] max-xl:items-center max-xl:py-3.5 max-xl:pr-2 max-xl:pl-5 sm:max-xl:grid-cols-[34%_minmax(0,1fr)] sm:max-xl:py-4 sm:max-xl:pl-10 xl:-mt-11 xl:-mb-12 xl:pt-16 xl:pb-[400px] xl:pl-8">
+        <aside aria-label="German Engine Options" className="relative isolate text-charcoal max-xl:order-2 max-xl:grid max-xl:grid-cols-[35%_minmax(0,1fr)] max-xl:items-center max-xl:py-3 max-xl:pr-2 max-xl:pl-[17px] max-[359px]:!pl-3 sm:max-xl:grid-cols-[34%_minmax(0,1fr)] sm:max-xl:py-4 sm:max-xl:pl-10 xl:-mt-11 xl:-mb-12 xl:pt-16 xl:pb-[400px] xl:pl-8">
           <div className="absolute inset-0 -z-10"><BannerGlass /></div>
-          <div className="sm:max-xl:flex sm:max-xl:items-center sm:max-xl:gap-5">
-            <svg aria-hidden="true" viewBox="0 0 50 30" className="h-3.5 w-7 -skew-x-[14deg] max-sm:mb-1.5 max-sm:ml-1 sm:h-7 sm:w-12 xl:mb-6 xl:ml-3 xl:h-8 xl:w-14"><path fill="#101417" d="M0 0h50v10H0z" /><path fill="#e51d2a" d="M0 10h50v10H0z" /><path fill="#fcd200" d="M0 20h50v10H0z" /></svg>
-            <p className="font-display text-[15px] leading-[1.12] font-extrabold uppercase italic sm:text-2xl xl:text-[27px]">German<br />Engine<br />Options</p>
+          <div className="max-xl:flex max-xl:items-center max-xl:gap-2 max-[359px]:!gap-1.5 sm:max-xl:gap-5">
+            <svg aria-hidden="true" viewBox="0 0 50 30" className="h-[17px] w-7 shrink-0 -skew-x-[14deg] max-sm:-mt-2 max-[359px]:w-[22px] sm:h-7 sm:w-12 xl:mb-6 xl:ml-3 xl:h-8 xl:w-14"><path fill="#101417" d="M0 0h50v10H0z" /><path fill="#e51d2a" d="M0 10h50v10H0z" /><path fill="#fcd200" d="M0 20h50v10H0z" /></svg>
+            <p className="font-display text-[13.500px] leading-[1.15] font-extrabold uppercase italic max-[359px]:text-[11.500px] sm:text-2xl xl:text-[27px]">German<br />Engine<br />Options</p>
             <div className="max-xl:hidden"><HeadingDivider /></div>
           </div>
-          <ul className="grid divide-charcoal/40 max-xl:grid-cols-3 max-xl:divide-x xl:mt-6 xl:w-[138px] xl:divide-y">
+          <ul className="grid divide-charcoal/40 max-xl:grid-cols-3 max-xl:divide-x max-sm:grid-cols-[1.25fr_1fr_.85fr] max-sm:border-l max-sm:border-charcoal/40 xl:mt-6 xl:w-[138px] xl:divide-y">
             {options.map(({ icon, label }) => (
               <li key={label[1]} className="flex items-center gap-1.5 font-display text-xs leading-tight font-bold whitespace-nowrap max-xl:flex-col max-xl:text-center max-[359px]:text-[10.5px] sm:text-base xl:gap-3 xl:py-4">
                 <span aria-hidden="true" className="grid w-9 shrink-0 place-items-center [&>svg]:h-7 [&>svg]:w-auto sm:[&>svg]:h-9">{icon}</span>
@@ -54,8 +54,8 @@ export function ValueComparison() {
 
         <div className="min-w-0 max-xl:contents">
           <div className="max-xl:order-1">
-            <div className="value-heading ml-1.5 flex w-fit gap-3 sm:gap-4">
-              <span aria-hidden="true" className="gold-slash mt-1 h-[72px] w-2.5 shrink-0 sm:h-20 sm:w-4" />
+            <div className="value-heading ml-1.5 flex w-fit gap-3.5 sm:gap-4">
+              <span aria-hidden="true" className="gold-slash value-slash mt-1 h-[88px] w-3 shrink-0 sm:h-20 sm:w-4" />
               <div><Heading className="max-w-[17em]">Which German Engine Replacement Option Offers <Accent>Better Value?</Accent></Heading></div>
             </div>
             <div className="xl:text-[17px]"><Subheading>The right route depends on damage, available evidence, the vehicle’s overall condition and how you intend to use it. The longest warranty or cheapest engine alone cannot settle the decision. Ask what the chosen route fixes, what uncertainty remains and what the vehicle will cost to return to use.</Subheading></div>

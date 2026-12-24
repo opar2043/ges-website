@@ -3,7 +3,6 @@ import Image from "next/image";
 /** Outlines traced from 07 - Replacement Value Comparison.webp and 7.1.png. */
 const tall = "M84 0H194C219 0 232 17 229 44C221 116 188 320 181 490C176 620 170 780 167 884C166 910 153 921 131 923C86 927 44 932 16 938C5 940 0 935 0 925V214C0 112 22 0 84 0z";
 const wide = {
-  phone: { w: 358, h: 104, d: "M46 0H334C350 0 358 9 358 24V80C358 95 350 104 334 104H20C4 104 -3 94 2 78L18 22C22 7 31 0 46 0z", inner: "M116 0C130 40 104 60 100 104" },
   tablet: { w: 704, h: 112, d: "M54 0H676C695 0 704 10 704 28V84C704 102 695 112 676 112H22C5 112 -3 101 3 84L24 24C30 7 38 0 54 0z", inner: "M282 0C274 44 248 50 238 112" },
 };
 
@@ -44,12 +43,36 @@ function Pearl({ id, w, h, d, inner, pane, className = "" }: { id: string; w: nu
   );
 }
 
+/** Phone banner from 7.1.png: a flat pearl plate with a slanted pane under the flag and title.
+    Plain strokes only: Safari draws `non-scaling-stroke` bevels as a thick white border. */
+function PhoneBanner() {
+  const plate = "M50 2H334C349 2 357 10 356 24L353 64C352 78 344 86 330 86H22C6 86 -1 75 3 60L17 22C22 8 34 2 50 2z";
+  const pane = "M50 2H141L127 58C122 77 113 86 96 86H22C6 86 -1 75 3 60L17 22C22 8 34 2 50 2z";
+  return (
+    <svg aria-hidden="true" viewBox="0 0 358 88" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible sm:hidden">
+      <defs>
+        <linearGradient id="vb-m-fill" x2="1" y2=".25"><stop stopColor="#e9ecf0" /><stop offset=".4" stopColor="#c9ced6" /><stop offset=".7" stopColor="#dfe3e8" /><stop offset="1" stopColor="#c3c9d2" /></linearGradient>
+        <linearGradient id="vb-m-pane" x2=".8" y2="1"><stop stopColor="#fff" /><stop offset=".55" stopColor="#e3e6eb" /><stop offset="1" stopColor="#f7f8fa" /></linearGradient>
+        <linearGradient id="vb-m-rim" x2="1" y2="1"><stop stopColor="#ffd23a" /><stop offset=".16" stopColor="#fff" /><stop offset=".6" stopColor="#fff" /><stop offset=".78" stopColor="#ffd866" /><stop offset="1" stopColor="#fff" /></linearGradient>
+        <radialGradient id="vb-m-glow"><stop stopColor="#ffc21a" stopOpacity=".8" /><stop offset=".5" stopColor="#ffb400" stopOpacity=".24" /><stop offset="1" stopColor="#ffb400" stopOpacity="0" /></radialGradient>
+      </defs>
+      <g fill="url(#vb-m-glow)"><ellipse cx="22" cy="14" rx="34" ry="26" /><ellipse cx="342" cy="8" rx="34" ry="18" /><ellipse cx="272" cy="87" rx="78" ry="11" /><ellipse cx="84" cy="87" rx="60" ry="9" /></g>
+      <path d={plate} fill="url(#vb-m-fill)" />
+      <path d={pane} fill="url(#vb-m-pane)" />
+      <path d="M141 2L127 58C122 77 113 86 96 86" fill="none" stroke="#8b94a1" strokeOpacity=".45" strokeWidth="3" />
+      <path d="M140 2L126 58C121 76 112 85 95 85" fill="none" stroke="#fff" strokeWidth="1.4" />
+      <path d={plate} transform="translate(4.5 4) scale(.975 .909)" fill="none" stroke="#fff" strokeOpacity=".75" />
+      <path d={plate} fill="none" stroke="url(#vb-m-rim)" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 /** The curved pearl banner: tall with pistons from 1280px, a horizontal strip below that. */
 export function BannerGlass() {
   const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 940" preserveAspectRatio="none"><path d="${tall}"/></svg>`)}") 0 0 / 100% 100% no-repeat`;
   return (
     <>
-      <Pearl id="vb-p" {...wide.phone} className="sm:hidden" />
+      <PhoneBanner />
       <Pearl id="vb-t" {...wide.tablet} className="max-sm:hidden xl:hidden" />
       <Pearl id="vb-d" w={230} h={940} d={tall} pane inner="M-6 690C14 640 34 616 74 590C112 566 168 560 186 455" className="max-xl:hidden" />
       <div aria-hidden="true" style={{ mask }} className="absolute inset-0 max-xl:hidden">
