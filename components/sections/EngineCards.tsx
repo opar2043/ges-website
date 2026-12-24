@@ -43,7 +43,7 @@ export function EngineCards() {
                 <li key={e.code} className={pearl ? "engine-row-pearl" : "engine-row"}>
                   <details className="group" name="engine-guide">
                     <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[34px_minmax(0,1fr)_auto_28px] items-center gap-x-2 rounded-[14px] px-1.5 py-1 sm:min-h-[60px] sm:grid-cols-[60px_minmax(0,1.12fr)_minmax(0,1.15fr)_auto_34px] sm:gap-x-4 sm:px-2 lg:max-xl:grid-cols-[44px_minmax(0,1fr)_auto_30px] lg:max-xl:gap-x-2.5 [&::-webkit-details-marker]:hidden">
-                      <Image src={e.image} alt="" width={260} height={210} sizes="64px" className="h-auto w-full sm:max-lg:row-auto max-sm:row-span-2 lg:max-xl:row-span-2" />
+                      <Image src={e.image} alt="" width={420} height={360} sizes="64px" className="h-auto w-full sm:max-lg:row-auto max-sm:row-span-2 lg:max-xl:row-span-2" />
                       <span className="min-w-0 leading-tight max-sm:self-end lg:max-xl:self-end">
                         <span className="font-display text-[15px] font-extrabold sm:block sm:text-xl sm:leading-tight">{e.code}</span>{" "}
                         <span className="text-xs tracking-tight sm:text-sm sm:tracking-normal lg:max-xl:text-[13px]">{e.spec.replace("litres", "L")} {e.fuel}</span>

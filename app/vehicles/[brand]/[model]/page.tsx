@@ -69,9 +69,9 @@ export default async function VehiclePage({ params }: Props) {
           </div>
           <figure className="glass glass-dark lit-br overflow-clip p-6 [--radius:28px]">
             {vehicle.image ? (
-              <Image src={vehicle.image} alt={`Representative ${vehicle.category === "SUV" ? "SUV" : vehicle.category.toLowerCase()} for the ${vehicle.name} listing`} width={240} height={120} preload sizes="360px" className="mx-auto h-auto w-full max-w-[360px] py-8" />
+              <Image src={vehicle.image} alt={vehicle.name} width={640} height={340} preload sizes="(min-width: 640px) 480px, 90vw" className="mx-auto h-auto w-full max-w-[480px] py-8" />
             ) : <p className="grid h-60 place-items-center border border-dashed border-pearl/50">Placeholder: {vehicle.name} image</p>}
-            <figcaption className="flex items-center gap-3 border-t border-pearl/20 pt-4 text-sm"><Info aria-hidden="true" size={20} className="shrink-0 text-yellow" />Interim illustration, not a photo of this exact model.</figcaption>
+            <figcaption className="flex items-center gap-3 border-t border-pearl/20 pt-4 text-sm"><Info aria-hidden="true" size={20} className="shrink-0 text-yellow" />Example {vehicle.name}. Your model year or trim may look different.</figcaption>
           </figure>
         </div>
 
@@ -81,7 +81,7 @@ export default async function VehiclePage({ params }: Props) {
             {others.map((v, i) => (
               <Reveal as="li" order={i % 3} key={v.slug}>
                 <SiteLink href={vehicleHref(v)} className="glass-row flex min-h-[68px] items-center gap-4 rounded-2xl px-4 font-display text-lg font-bold text-white hover:border-yellow/60 hover:text-yellow">
-                  {v.image && <Image src={v.image} alt="" width={240} height={120} sizes="90px" className="h-11 w-[88px] object-contain" />}
+                  {v.image && <Image src={v.image} alt="" width={640} height={340} sizes="90px" className="h-11 w-[88px] object-contain" />}
                   <span className="flex-1">{v.name}</span><span className="text-yellow"><Arrow /></span>
                 </SiteLink>
               </Reveal>

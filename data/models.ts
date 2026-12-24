@@ -25,6 +25,18 @@ export const modelRange: Partial<Record<BrandSlug, { intro: string; models: stri
 
 export const modelSlug = (model: string) => model.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+/** Models without a photo of their own yet borrow the closest car of the same brand. */
+const standIn: Record<string, string> = {
+  "bmw-xm": "bmw-x6-m",
+  "bmw-i8": "bmw-8-series",
+  "bmw-i3-range-extender": "bmw-1-series",
+  "mercedes-benz-glb": "mercedes-benz-glk",
+  "mercedes-benz-x-class": "mercedes-benz-gle",
+  "audi-a2": "audi-a1",
+};
+
+export const modelImage = (brand: string, slug: string) => `/images/models/${standIn[`${brand}-${slug}`] ?? `${brand}-${slug}`}.webp`;
+
 /** Options for form menus. */
 export const modelOptions = (brand: string) =>
   (modelRange[brand as BrandSlug]?.models ?? []).map((m) => ({ value: modelSlug(m), label: m }));

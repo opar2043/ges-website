@@ -31,3 +31,10 @@ GES_Homepage_UI_Images/
 
 # Old design screenshots
 docs/screenshots/
+
+# full photo library, kept on this computer only (the site uses models/ and engines/guides/)
+/public/images/Audi/
+/public/images/BMW/
+/public/images/Mercedes/
+/public/images/Volkswagen/
+/public/images/Engine Images/

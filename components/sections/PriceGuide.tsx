@@ -14,6 +14,13 @@ import { QuoteLink } from "@/components/ui/QuoteLink";
 
 const prefix = "price-guide-";
 
+/** Dark car at the foot of each brand card (BMW keeps the one from the picture). */
+const cars: Partial<Record<BrandSlug, string>> = {
+  "mercedes-benz": "/images/models/mercedes-benz-c-class.webp",
+  audi: "/images/models/audi-a7.webp",
+  volkswagen: "/images/models/volkswagen-cc.webp",
+};
+
 /** `wide` columns move under the engine size on narrow screens, so the table never needs sideways scrolling. */
 const columns: { icon: ReactNode; lines: string[]; short: string; wide?: boolean }[] = [
   { icon: <CarIcon className="h-[18px] w-auto" />, lines: ["Engine", "Family"], short: "Family" },
@@ -88,8 +95,8 @@ export function PriceGuide() {
               </ul>
               {b.slug === "bmw" ? (
                 <Image src="/images/brands/bmw-saloon.webp" alt="Black BMW saloon" width={780} height={368} sizes="(min-width: 1280px) 256px, (min-width: 640px) 300px, 38vw" className="price-car" />
-              ) : b.frontImage && (
-                <Image {...b.frontImage} src={b.frontImage.src.replace(".webp", "-fade.webp")} alt={`Front of a dark ${b.name} vehicle`} sizes="(min-width: 1280px) 256px, (min-width: 640px) 300px, 38vw" className="price-car" />
+              ) : cars[b.slug] && (
+                <Image src={cars[b.slug]!} alt={`Dark ${b.name} car`} width={640} height={320} sizes="(min-width: 1280px) 256px, (min-width: 640px) 300px, 38vw" className="price-car" />
               )}
             </aside>
 

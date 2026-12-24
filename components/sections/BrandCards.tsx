@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Car } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/kit";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { QuoteLink } from "@/components/ui/QuoteLink";
 import { activeBrands, type Brand } from "@/data/brands";
-import { modelRange, modelSlug } from "@/data/models";
+import { modelImage, modelRange, modelSlug } from "@/data/models";
 import { vehicleHref, vehiclesByBrand } from "@/data/vehicles";
 
 /** Every model of a brand: those with a picture and page first, then the rest of the range. */
@@ -18,7 +18,7 @@ function modelsOf(brand: Brand) {
   ];
 }
 
-const row = "model-row flex h-full min-h-[50px] items-center gap-[5px] px-1.5 text-xs font-semibold text-white hover:text-yellow md:min-h-[58px] md:gap-2.5 md:px-2.5 md:text-[15px] lg:text-sm";
+const row = "model-row flex h-full min-h-[50px] items-center gap-[5px] px-1.5 text-xs font-semibold text-white hover:text-yellow md:min-h-[58px] md:gap-2.5 md:px-2.5 md:text-[15px] lg:gap-2 lg:text-sm";
 
 export function BrandCards() {
   return (
@@ -49,11 +49,11 @@ export function BrandCards() {
                 {modelsOf(b).map(({ slug, model, page }) => {
                   const inside = (
                     <>
-                      <span className="grid w-[42px] shrink-0 place-items-center md:w-[64px]">
-                        {page?.image ? <Image src={page.image} alt="" width={240} height={120} sizes="80px" className="h-auto max-h-11 w-auto max-w-full object-contain" /> : <Car aria-hidden="true" className="size-6 text-pearl/55 md:size-8" strokeWidth={1.3} />}
+                      <span className="grid w-[46px] shrink-0 place-items-center md:w-[72px] lg:w-[68px]">
+                        <Image src={modelImage(b.slug, slug)} alt="" width={640} height={340} sizes="(min-width: 768px) 72px, 46px" className="h-8 w-full object-contain md:h-11" />
                       </span>
                       <span aria-hidden="true" className="h-6 w-px shrink-0 bg-pearl/60 md:h-7" />
-                      <span className="min-w-0 flex-1 leading-tight">{b.shortName} <span className={model.length > 12 ? "md:whitespace-nowrap" : "whitespace-nowrap"}>{model}</span></span>
+                      <span className={`min-w-0 flex-1 leading-tight ${b.slug === "volkswagen" && model.length < 13 ? "xl:tracking-tight xl:whitespace-nowrap" : ""}`}>{b.shortName} <span className={model.length > 12 ? "md:whitespace-nowrap" : "whitespace-nowrap"}>{model}</span></span>
                       <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-yellow max-[379px]:hidden md:size-4" strokeWidth={2.4} />
                     </>
                   );
