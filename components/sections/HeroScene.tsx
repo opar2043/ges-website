@@ -23,14 +23,19 @@ export function HeroBackdrop() {
         <radialGradient id="hb-gold"><stop stopColor="#fcd200" stopOpacity=".6" /><stop offset=".45" stopColor="#ffb000" stopOpacity=".2" /><stop offset="1" stopColor="#ffb000" stopOpacity="0" /></radialGradient>
         <linearGradient id="hb-wet" x2="0" y2="1"><stop stopColor="#fff" stopOpacity=".1" /><stop offset=".25" stopColor="#fff" stopOpacity=".4" /><stop offset="1" stopColor="#fff" stopOpacity=".06" /></linearGradient>
         <linearGradient id="hb-wet-gold" x2="0" y2="1"><stop stopColor="#ffc400" stopOpacity=".9" /><stop offset=".4" stopColor="#ffb000" stopOpacity=".4" /><stop offset="1" stopColor="#ffb000" stopOpacity="0" /></linearGradient>
+        <linearGradient id="hb-fade-ramp" x2="0" y2="1"><stop offset=".62" stopColor="#fff" /><stop offset=".705" stopColor="#000" /></linearGradient>
+        <mask id="hb-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="864"><rect width="1536" height="864" fill="url(#hb-fade-ramp)" /></mask>
         <filter id="hb-soft" x="-150%" y="-10%" width="400%" height="120%"><feGaussianBlur stdDeviation="9 5" /></filter>
         <filter id="hb-blur" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="11" /></filter>
       </defs>
       <rect width="1536" height="864" fill="url(#hb-wall)" />
+      {/* Phones and tablets: panel and slats fade out before the floor, so no line shows beside the stage. */}
+      <g className="max-lg:[mask:url(#hb-fade)]">
       <path d="M1020 0H1536V120L1275 616H640L965 0z" fill="url(#hb-panel)" opacity=".72" />
       <g id="hb-slats"><path d="M1536 300L1370 616H1536z" fill="#252526" /><path d={rightSlats} fill="#0c0c0d" fillOpacity=".7" /></g>
       {/* The same slats mirrored on the left, set back so they stay beside the text. */}
       <g className="lg:max-xl:[transform:translateX(-45px)]"><use href="#hb-slats" transform="matrix(-1 0 0 1 1506 0)" /></g>
+      </g>
       <path className="max-lg:hidden" d="M800 330 709 502M1372 415 1328 498" stroke="url(#hb-line)" strokeWidth="1.6" />
       {/* The floor fades in, so no hard line shows where it meets the wall. */}
       <rect y="572" width="1536" height="292" fill="url(#hb-floor)" />

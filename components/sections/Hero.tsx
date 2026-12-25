@@ -16,10 +16,10 @@ const ENGINE_AVIF = [384, 640, 828, 1060].map((w) => `/images/hero/hero-engine-b
 const { props: engineFallback } = getImageProps({ src: "/images/hero/hero-engine-bmw.webp", alt: "", width: 1060, height: 664, quality: 85, sizes: ENGINE_SIZES, loading: "eager", fetchPriority: "high" });
 
 const tiles: { brand: BrandSlug; name: string; box: string; lit: string; logo: string }[] = [
-  { brand: "bmw", name: "BMW", box: "left-[8.6%] top-[6.6%] max-lg:left-[2.4%]", lit: "hero-tile-tl", logo: "w-[46%] max-lg:w-[53%]" },
-  { brand: "mercedes-benz", name: "Mercedes-Benz", box: "left-[31.2%] top-[2.8%] max-lg:left-[26.4%]", lit: "", logo: "w-[40%] max-lg:w-[47%] text-pearl" },
-  { brand: "audi", name: "Audi", box: "left-[54%] top-[2.2%] max-lg:left-[50.4%]", lit: "", logo: "w-[57%] max-lg:w-[66%] text-white" },
-  { brand: "volkswagen", name: "Volkswagen", box: "left-[76.6%] top-[2.8%] max-lg:left-[74.4%]", lit: "hero-tile-br", logo: "w-[39%] max-lg:w-[47%] text-white" },
+  { brand: "bmw", name: "BMW", box: "left-[8.6%] top-[6.6%] max-lg:left-[2.8%]", lit: "hero-tile-tl", logo: "w-[46%] max-lg:w-[53%]" },
+  { brand: "mercedes-benz", name: "Mercedes-Benz", box: "left-[31.2%] top-[2.8%] max-lg:left-[26%]", lit: "", logo: "w-[40%] max-lg:w-[47%] text-pearl" },
+  { brand: "audi", name: "Audi", box: "left-[54%] top-[2.2%] max-lg:left-[49.2%]", lit: "", logo: "w-[57%] max-lg:w-[66%] text-white" },
+  { brand: "volkswagen", name: "Volkswagen", box: "left-[76.6%] top-[2.8%] max-lg:left-[72.4%]", lit: "hero-tile-br", logo: "w-[39%] max-lg:w-[47%] text-white" },
 ];
 
 function ShieldCheckThin({ className }: { className?: string }) {
@@ -66,7 +66,7 @@ export function Hero() {
             <div className="relative aspect-[78/56] w-[min(100cqw,139.28cqh)] lg:w-full">
               <ul aria-label="Brands covered" className="absolute inset-0">
                 {tiles.map(({ brand, name, box, lit, logo }, i) => (
-                  <HeroIn as="li" key={brand} delay={i * 0.06} className={`absolute h-[30.5%] w-[22.6%] max-lg:h-[29.5%] max-lg:w-[22.4%] ${box}`}>
+                  <HeroIn as="li" key={brand} delay={i * 0.06} className={`absolute h-[30.5%] w-[22.6%] max-lg:h-[30.2%] max-lg:w-[22.8%] ${box}`}>
                     <span className={`hero-tile ${lit}`}>
                       <BrandLogo brand={brand} className={`${logo} skew-x-[12deg] skew-y-[8deg]`} />
                       <span className="sr-only">{name}</span>
