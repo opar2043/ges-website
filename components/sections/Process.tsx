@@ -69,24 +69,24 @@ export function Process() {
               <Heading className="max-w-[17em] xl:text-[1.8rem] xl:text-wrap min-[1380px]:!text-[1.9rem]">How German Engine Rebuilding <Accent>Works</Accent> At A Specialist Workshop</Heading>
               <div className="xl:text-sm xl:[&>div]:mt-3 xl:[&_p]:leading-[1.5]"><Subheading>A structured, workshop-based process that inspects, repairs and rebuilds your engine to an agreed specification, with testing and documentation at handover.</Subheading></div>
             </div>
-            <ol className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8 xl:gap-0 xl:pr-[17px]">
+            <ol className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-8 xl:gap-0 xl:pr-[17px]">
               {rebuildSteps.map((s, i) => {
                 const Art = s.icon ? stepArt[s.icon] : null;
                 return (
-                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 8 - i }} className={`process-step gold-corners relative isolate px-3 pt-3 pb-3.5 max-xl:panel-glass max-xl:[--panel-r:20px] max-xl:[--reach:.7] xl:min-h-[222px] xl:!py-2.5 xl:pr-0 xl:pl-[15px] min-[1380px]:!pl-[19px]`}>
+                  <Reveal as="li" order={i} key={s.title} style={{ zIndex: 8 - i }} className={`process-step soft-glass relative isolate px-3.5 pt-3.5 pb-4 max-xl:panel-glass max-xl:[--panel-r:20px] max-xl:[--reach:.7] xl:min-h-[222px] xl:!py-2.5 xl:pr-0 xl:pl-[15px] min-[1380px]:!pl-[19px]`}>
                     <StepGlass index={i} last={rebuildSteps.length - 1} />
                     {i % 2 === 0 && <span aria-hidden="true" className="model-glow model-glow-tl xl:!hidden" />}
-                    <span aria-hidden="true" className="model-glow model-glow-br xl:!hidden" />
+                    {i % 2 === 0 && <span aria-hidden="true" className="model-glow model-glow-br xl:!hidden" />}
                     <span className="step-number xl:ml-2.5">0{i + 1}</span>
-                    <span className="mx-auto -mt-3 mb-2 grid max-sm:pl-8 h-[68px] place-items-center sm:mt-0 sm:h-[74px] xl:-mr-3 xl:mt-1 xl:mb-[13px] xl:ml-1 xl:h-[66px]">
-                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className="max-h-full w-auto max-w-[104px] object-contain xl:max-w-[88px]" /> : Art && <Art className="h-[62px] w-auto xl:h-[56px]" />}
+                    <span className="mx-auto -mt-2.5 mb-3 grid grid-cols-1 max-sm:pl-8 h-[68px] place-items-center sm:mt-0 sm:h-[74px] xl:-mr-3 xl:mt-1 xl:mb-[13px] xl:ml-1 xl:h-[66px]">
+                      {s.image ? <Image src={s.image} alt="" width={260} height={190} sizes="110px" className={`h-full w-full max-w-[96px] object-contain max-[359px]:max-w-[80px] xl:max-w-[88px] ${s.image.includes("fade") ? "mix-blend-lighten" : ""}`} /> : Art && <Art className="h-[62px] w-auto xl:h-[56px]" />}
                     </span>
                     <h3 className="text-base leading-tight font-extrabold text-white xl:ml-0.5 xl:text-[13px] xl:tracking-tight min-[1380px]:!text-[14px]">{s.title}</h3>
-                    <p className="mt-1 text-sm leading-snug xl:mt-1.5 xl:-ml-0.5 xl:text-[12px] xl:leading-[1.4]">{s.body}</p>
+                    <p className="mt-1 text-sm leading-snug xl:mt-1.5 xl:-ml-0.5 xl:pr-1.5 xl:text-[12px] xl:tracking-[-.015em] xl:leading-[1.4]">{s.body.replace("running-in", "running\u2011in")}</p>
                     {i < rebuildSteps.length - 1 && (
                       <>
-                        <ChevronRight aria-hidden="true" strokeWidth={3.2} className="absolute top-[47.500%] left-[110%] z-10 size-[18px] -translate-1/2 text-yellow drop-shadow-[0_0_5px_rgb(255_190_0/.7)] max-xl:hidden" />
-                        <span aria-hidden="true" className={`step-link absolute top-1/2 -right-[21px] z-10 size-[30px] -translate-y-1/2 place-items-center xl:hidden ${i % 2 === 0 ? "grid" : i === 3 ? "hidden" : "hidden md:grid"}`}><ChevronsRight size={17} strokeWidth={2.4} /></span>
+                        <ChevronRight aria-hidden="true" strokeWidth={3.2} className="absolute top-[47.500%] left-[110%] z-10 size-[18px] -translate-1/2 text-yellow max-xl:hidden" />
+                        <span aria-hidden="true" className={`step-link absolute top-1/2 -right-[21px] sm:-right-[23px] z-10 size-[30px] -translate-y-1/2 place-items-center xl:hidden ${i % 2 === 0 ? "grid" : i === 3 ? "hidden" : "hidden md:grid"}`}><ChevronsRight size={17} strokeWidth={2.4} /></span>
                       </>
                     )}
                   </Reveal>
@@ -96,15 +96,15 @@ export function Process() {
           </div>
 
           <div className="mt-4 grid items-center gap-4 sm:mt-6 xl:mt-3.5 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-5">
-            <Reveal className="gold-corners panel-glass grid gap-3 px-4 py-3.5 [--panel-r:22px] [--reach:.6] sm:px-6 lg:grid-cols-[auto_1.150fr_1fr] lg:items-center lg:gap-5 xl:grid-cols-[auto_1.4fr_1fr] xl:gap-4 xl:!px-5 xl:!py-2.5 xl:[&_p]:!leading-[1.38] xl:[&_strong]:!text-sm">
+            <Reveal className="soft-glass panel-glass grid gap-4 px-4 py-4 [--panel-r:22px] [--reach:.6] sm:px-6 lg:grid-cols-[auto_1.150fr_1fr] lg:items-center lg:gap-5 xl:grid-cols-[auto_1.4fr_1fr] xl:gap-4 xl:!px-5 xl:!py-2.5 xl:[&_p]:!leading-[1.38] xl:[&_strong]:!text-sm">
               <span aria-hidden="true" className="model-glow model-glow-br lg:!hidden" />
               <span aria-hidden="true" className="edge-glint edge-glint-top [--gc:#ffd84a] [--gx:46%]" />
-              <span aria-hidden="true" className="edge-glint edge-glint-bottom [--gc:#ffd84a] [--gx:20%]" />
+              <span aria-hidden="true" className="edge-glint edge-glint-bottom [--gc:#ffd84a] [--gx:32%]" />
               <p className="flex items-center gap-3 font-display text-xl font-bold whitespace-nowrap text-yellow italic xl:text-lg lg:border-r lg:border-pearl/50 lg:py-2 lg:pr-5"><EngineIcon className="size-10" strokeWidth={1.4} />Keep In Mind</p>
               <p className="flex gap-3 text-sm leading-[1.45] xl:text-[13px] lg:border-r lg:border-pearl/50 lg:pr-4"><Tick /><span><strong className="block text-[15px] text-white">Core rebuilding and associated vehicle repairs are separate.</strong>The rebuild covers the engine itself. Additional work, such as turbos, cooling, clutch or emission components, is quoted separately if needed.</span></p>
               <p className="flex gap-3 text-sm leading-[1.45] xl:text-[13px]"><Tick /><span><strong className="block text-[15px] text-white">You receive clear documentation.</strong>This includes the work carried out, parts used, test results and the warranty terms.</span></p>
             </Reveal>
-            <QuoteLink className="btn btn-yellow btn-gold !min-h-[60px] text-base sm:text-lg xl:px-5 xl:text-base">Request A Detailed Quotation <Arrow /></QuoteLink>
+            <QuoteLink className="btn btn-yellow hero-yellow !min-h-14 !rounded-full text-base sm:text-lg xl:px-5 xl:text-base">Request A Detailed Quotation <Arrow /></QuoteLink>
           </div>
           <div className="mt-4 grid items-start gap-3 sm:mt-5 lg:grid-cols-2 xl:mt-3 xl:gap-4 xl:[&_summary]:!min-h-11 xl:[&_summary]:!py-1.5 xl:[&_summary>span]:!text-base">
             <ReadMore title="What A Useful Quotation Should Cover" paragraphs={guides.quotation} />

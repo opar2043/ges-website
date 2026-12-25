@@ -42,7 +42,7 @@ export function ValueComparison() {
             <p className="font-display text-[13.500px] leading-[1.15] font-extrabold uppercase italic max-[359px]:text-[11.500px] sm:text-2xl xl:text-[27px]">German<br />Engine<br />Options</p>
             <div className="max-xl:hidden"><HeadingDivider /></div>
           </div>
-          <ul className="grid divide-charcoal/40 max-xl:grid-cols-3 max-xl:divide-x max-sm:grid-cols-[1.25fr_1fr_.85fr] max-sm:border-l max-sm:border-charcoal/40 xl:mt-6 xl:w-[138px] xl:divide-y">
+          <ul className="grid divide-charcoal/40 max-xl:grid-cols-3 max-xl:divide-x max-sm:grid-cols-[1.25fr_1fr_.85fr] xl:mt-6 xl:w-[138px] xl:divide-y">
             {options.map(({ icon, label }) => (
               <li key={label[1]} className="flex items-center gap-1.5 font-display text-xs leading-tight font-bold whitespace-nowrap max-xl:flex-col max-xl:text-center max-[359px]:text-[10.5px] sm:text-base xl:gap-3 xl:py-4">
                 <span aria-hidden="true" className="grid w-9 shrink-0 place-items-center [&>svg]:h-7 [&>svg]:w-auto sm:[&>svg]:h-9">{icon}</span>
@@ -55,15 +55,15 @@ export function ValueComparison() {
         <div className="min-w-0 max-xl:contents">
           <div className="max-xl:order-1">
             <div className="value-heading ml-1.5 flex w-fit gap-3.5 sm:gap-4">
-              <span aria-hidden="true" className="gold-slash value-slash mt-1 h-[88px] w-3 shrink-0 sm:h-20 sm:w-4" />
-              <div><Heading className="max-w-[17em]">Which German Engine Replacement Option Offers <Accent>Better Value?</Accent></Heading></div>
+              <span aria-hidden="true" className="gold-slash mt-1 h-[86px] w-[7px] shrink-0 sm:h-[72px] sm:w-2.5 xl:h-[92px] xl:w-3" />
+              <div><Heading className="max-w-[17em]">Which German Engine Replacement Option <span className="max-sm:block max-sm:w-fit max-sm:whitespace-nowrap">Offers <Accent>Better Value?</Accent></span></Heading></div>
             </div>
             <div className="xl:text-[17px]"><Subheading>The right route depends on damage, available evidence, the vehicle’s overall condition and how you intend to use it. The longest warranty or cheapest engine alone cannot settle the decision. Ask what the chosen route fixes, what uncertainty remains and what the vehicle will cost to return to use.</Subheading></div>
           </div>
 
           <ol className="relative grid gap-4 max-xl:order-3 xl:mt-6 xl:gap-3.5">
             {comparisonRows.map((r, i) => (
-              <Reveal as="li" key={r.id} className={`value-row panel-glass [--panel-r:24px] ${follow[i]?.row}`}>
+              <Reveal as="li" key={r.id} className={`value-row value-glass panel-glass [--panel-r:24px] ${follow[i]?.row}`}>
                 <span aria-hidden="true" className="edge-glint edge-glint-top [--gx:40%]" />
                 <span aria-hidden="true" className="edge-glint edge-glint-bottom [--gx:58%]" />
                 {i < comparisonRows.length - 1 && <NodeLink shift={follow[i]?.shift ?? 0} />}
@@ -90,14 +90,14 @@ export function ValueComparison() {
         </div>
 
         {/* Phones and tablets only, as in 7.1.png: the pistons move from the banner to this panel. */}
-        <Reveal className="panel-glass order-4 grid grid-cols-[30%_minmax(0,1fr)] [--panel-r:24px] xl:hidden">
+        <Reveal className="value-glass panel-glass order-4 grid grid-cols-[30%_minmax(0,1fr)] [--panel-r:24px] xl:hidden">
           <div className="relative overflow-clip rounded-l-[24px] bg-[linear-gradient(160deg,#f3f5f8,#c9ced6)] [clip-path:polygon(0_0,100%_0,84%_100%,0_100%)]">
             <Image src="/images/scenes/pistons-top.webp" alt="" width={332} height={536} sizes="(min-width: 640px) 220px, 30vw" className="absolute bottom-0 left-0 w-full" />
           </div>
           <div className="py-4 pr-4 pl-2 sm:py-6">
             <h3 className="text-lg leading-tight font-extrabold text-white italic sm:text-2xl">Not Sure Which Option Is <Accent>Right For You?</Accent></h3>
             <p className="mt-1.5">Select “Not sure” and explain what has happened. A provider may recommend further assessment before quoting.</p>
-            <QuoteLink className="btn btn-yellow mt-3 max-sm:w-full">Request A Quote <Arrow /></QuoteLink>
+            <QuoteLink className="btn btn-yellow hero-yellow mt-3 max-sm:w-full">Request A Quote <Arrow /></QuoteLink>
           </div>
         </Reveal>
       </div>

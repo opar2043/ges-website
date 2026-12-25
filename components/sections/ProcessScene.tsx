@@ -32,17 +32,17 @@ export function StepGlass({ index, last }: { index: number; last: number }) {
     <svg aria-hidden="true" viewBox="0 0 134 206" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 left-0 -z-10 h-full w-[115.500%] overflow-visible max-xl:hidden">
       <defs>
         <clipPath id={`${id}-c`}><path d={d} /></clipPath>
-        <linearGradient id={`${id}-f`} x2=".25" y2="1"><stop stopColor="#39424a" /><stop offset=".22" stopColor="#1c2227" /><stop offset=".6" stopColor="#0c1014" /><stop offset="1" stopColor="#1a2025" /></linearGradient>
-        <linearGradient id={`${id}-r`} x2="1" y2="1"><stop stopColor={goldTop ? "#ffd84a" : "#fff"} /><stop offset=".25" stopColor="#fff" stopOpacity=".55" /><stop offset=".66" stopColor="#fff" stopOpacity=".34" /><stop offset=".86" stopColor="#ffd21a" /><stop offset="1" stopColor="#fff0a0" /></linearGradient>
-        <radialGradient id={`${id}-g`} cx=".8" cy="1" r=".3"><stop stopColor="#ffcf2e" stopOpacity=".7" /><stop offset=".5" stopColor="#ffb800" stopOpacity=".2" /><stop offset="1" stopColor="#ffb800" stopOpacity="0" /></radialGradient>
-        <radialGradient id={`${id}-t`} cx=".2" cy="0" r=".34"><stop stopColor={goldTop ? "#ffc21a" : "#e6eef4"} stopOpacity={goldTop ? 0.5 : 0.3} /><stop offset="1" stopColor={goldTop ? "#ffb800" : "#e6eef4"} stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${id}-f`} x2=".25" y2="1"><stop stopColor="#24282b" /><stop offset=".24" stopColor="#16191b" /><stop offset=".6" stopColor="#0d0f11" /><stop offset="1" stopColor="#15181a" /></linearGradient>
+        <linearGradient id={`${id}-r`} x2="1" y2="1"><stop stopColor={goldTop ? "#ffd05a" : "#fff"} stopOpacity=".6" /><stop offset=".25" stopColor="#fff" stopOpacity=".34" /><stop offset=".7" stopColor="#fff" stopOpacity=".26" /><stop offset=".9" stopColor="#ffc935" stopOpacity=".85" /><stop offset="1" stopColor="#ffdf80" /></linearGradient>
+        <radialGradient id={`${id}-g`} cx=".8" cy="1" r=".3"><stop stopColor="#ffcf2e" stopOpacity=".3" /><stop offset=".5" stopColor="#ffb800" stopOpacity=".08" /><stop offset="1" stopColor="#ffb800" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}-t`} cx=".2" cy="0" r=".34"><stop stopColor={goldTop ? "#ffc21a" : "#e6eef4"} stopOpacity={goldTop ? 0.16 : 0.12} /><stop offset="1" stopColor={goldTop ? "#ffb800" : "#e6eef4"} stopOpacity="0" /></radialGradient>
         <filter id={`${id}-b`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
       </defs>
       <path d={d} fill={`url(#${id}-f)`} />
       <path d={d} fill={`url(#${id}-t)`} />
       <path d={d} fill={`url(#${id}-g)`} />
-      <g clipPath={`url(#${id}-c)`}><path d={d} fill="none" stroke={`url(#${id}-r)`} strokeWidth="9" strokeOpacity=".5" filter={`url(#${id}-b)`} vectorEffect="non-scaling-stroke" /></g>
-      <path d={d} fill="none" stroke={`url(#${id}-r)`} strokeWidth="1.200" vectorEffect="non-scaling-stroke" />
+      <g clipPath={`url(#${id}-c)`}><path d={d} fill="none" stroke={`url(#${id}-r)`} strokeWidth="7" strokeOpacity=".2" filter={`url(#${id}-b)`} vectorEffect="non-scaling-stroke" /></g>
+      <path d={d} fill="none" stroke={`url(#${id}-r)`} strokeWidth="1" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
